@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090909" id="themeColorMeta" />
-  <title>Courteny Madronero | My Portfolio</title>
+  <title>Courteny Madronero | Advanced Excel & Virtual Assistant</title>
 
   <script>
     (function () {
@@ -63,17 +63,23 @@
     .reveal-x-right{opacity:0;transform:translateX(60px);transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
     .reveal-x-right.show{opacity:1;transform:translateX(0)}
 
-    /* BRAND LOGO */
+    /* BRAND LOGO + WORDMARK */
     .brand-logo{display:block;height:44px;width:auto;max-width:180px;object-fit:contain}
     .brand-logo--footer{height:40px}
+    .wordmark{display:inline-flex;align-items:baseline;font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1;letter-spacing:.02em;margin-left:.6rem;text-transform:uppercase}
+    .wordmark .wm-c{color:#ffffff}
+    .wordmark .wm-m{color:var(--accent);margin-left:.08em;position:relative}
+    .wordmark .wm-m::after{content:"";position:absolute;left:0;right:0;bottom:-.18em;height:3px;background:var(--accent);border-radius:2px}
+    html[data-theme="light"] .wordmark .wm-c{color:#19130f}
+    .nav-mark{display:flex;align-items:center;gap:.2rem;flex:none}
+    @media(max-width:700px){.wordmark{font-size:1.5rem;margin-left:.4rem}}
 
     /* NAV */
     .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.1rem 0;transition:.35s ease;border-bottom:1px solid transparent}
     .nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:.7rem 0}
     .nav .wrap{max-width:none;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:1rem}
-    .nav-mark{display:flex;align-items:center;flex:none}
     .nav-right{display:flex;align-items:center;gap:clamp(.8rem,1.6vw,1.6rem);margin-left:auto;min-width:0}
-    .nav-links{display:flex;gap:clamp(.8rem,1.6vw,1.6rem);list-style:none;font-family:var(--display);font-weight:800;font-size:clamp(.95rem,1.1vw,1.12rem);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+    .nav-links{display:flex;gap:clamp(.8rem,1.4vw,1.5rem);list-style:none;font-family:var(--display);font-weight:800;font-size:clamp(.95rem,1.05vw,1.1rem);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
     .nav-links a{color:var(--muted);position:relative;padding-bottom:4px;transition:.2s}
     .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:.25s ease}
     .nav-links a:hover,.nav-links a.active{color:var(--text)}
@@ -121,7 +127,7 @@
     .editorial-left-text{max-width:clamp(200px,22vw,340px);pointer-events:auto}
     .editorial-script{font-family:var(--script);font-size:clamp(2.4rem,4vw,3.5rem);color:var(--accent);line-height:1;margin-bottom:-.4rem;transform:rotate(-6deg);display:inline-block}
     .editorial-name{font-family:var(--body);font-weight:800;font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.05;text-transform:uppercase;color:var(--text);margin-bottom:.7rem;letter-spacing:-.02em}
-    .editorial-desc{font-weight:600;font-size:clamp(.9rem,1.1vw,.98rem);color:var(--text);line-height:1.4;max-width:280px}
+    .editorial-desc{font-weight:600;font-size:clamp(.9rem,1.1vw,.98rem);color:var(--text);line-height:1.4;max-width:300px}
     .editorial-badges{font-family:var(--mono);font-size:clamp(.6rem,.8vw,.68rem);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:1.4rem;line-height:1.6}
     .editorial-right-box{background:rgba(255,255,255,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);padding:1.1rem 1.6rem;border-radius:16px;text-align:right;pointer-events:auto;box-shadow:0 10px 30px rgba(0,0,0,.3);min-width:0}
     html[data-theme="light"] .editorial-right-box{background:rgba(255,255,255,.75);border-color:var(--border)}
@@ -154,7 +160,7 @@
       .editorial-left-text{max-width:clamp(240px,24vw,420px)}
       .editorial-script{font-size:clamp(3rem,5vw,5rem)}
       .editorial-name{font-size:clamp(2.6rem,5vw,5.2rem);margin-bottom:.9rem}
-      .editorial-desc{font-size:clamp(1rem,1.3vw,1.25rem);max-width:420px}
+      .editorial-desc{font-size:clamp(1rem,1.3vw,1.25rem);max-width:440px}
       .editorial-badges{font-size:clamp(.7rem,.9vw,.85rem);margin-top:1.6rem}
       .editorial-right-box{padding:clamp(1rem,1.6vw,1.8rem) clamp(1.2rem,2vw,2.4rem)}
       .editorial-right-box span{font-size:clamp(1.6rem,3.2vw,3.2rem)}
@@ -204,8 +210,8 @@
     .chip-row span{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--text);border:1px solid var(--border);background:var(--panel);padding:.45rem .9rem;border-radius:30px;display:inline-flex;align-items:center;gap:.45rem}
     .chip-row span i{color:var(--accent);font-size:.65rem}
 
-    /* WEB APP SKILL GRID */
-    .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin:2.4rem 0 0}
+    /* SKILL GRID */
+    .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1.2rem;margin:2.4rem 0 0}
     .skill-card{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:1.5rem 1.4rem;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .3s}
     .skill-card:hover{transform:translateY(-5px);border-color:rgba(var(--accent-rgb),.65)}
     .skill-num{font-family:var(--display);font-weight:900;font-size:2.6rem;line-height:1;color:rgba(var(--accent-rgb),.28);margin-bottom:.6rem}
@@ -222,6 +228,8 @@
     .app-title{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,6vw,6rem);line-height:.9;letter-spacing:-.02em;margin-bottom:.6rem;overflow-wrap:break-word}
     .app-title span{color:var(--accent)}
     .app-lede{color:var(--muted);font-size:clamp(1rem,1.2vw,1.15rem);max-width:620px;margin-bottom:1rem}
+    .project-wrap{max-width:none;padding:0 var(--gutter)}
+    .project-wrap .app-block{max-width:var(--maxw);margin-left:auto;margin-right:auto}
 
     /* SERVICE SPLIT */
     .svc-split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.8rem,4vw,2.5rem);align-items:center;margin-top:1rem}
@@ -241,7 +249,6 @@
     .pl-mid-left::before{right:-45px}
     .pl-mid-right{bottom:25%;right:5%}
     .pl-mid-right::before{left:-45px}
-    /* Stacked image: the portrait becomes normal flow so nothing overlaps the text */
     @media(max-width:1023px){
       .svc-split{grid-template-columns:minmax(0,1fr);gap:2rem}
       .svc-split>.reveal-x-left:last-child{order:-1}
@@ -345,6 +352,16 @@
     .cf-dots span.active{background:var(--accent);width:22px}
     @media(max-width:640px){.cf-stage{height:calc(var(--cf-h,460px) * .86)}}
 
+    /* YOUTUBE COVERFLOW · SIDE VIDEOS VISIBLE AND BLURRED */
+    #ytCF{--cf-w:min(440px,62vw)}
+    #ytCF .cf-stage{overflow:visible;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)}
+    #ytCF .cf-item:not(.is-active){filter:blur(6px) saturate(.7)!important;opacity:.5!important}
+    #ytCF .cf-item.is-active{filter:none!important;opacity:1!important}
+    @media(max-width:1023px){
+      #ytCF{--cf-w:min(520px,78vw)}
+      #ytCF .cf-stage{-webkit-mask-image:none;mask-image:none}
+    }
+
     /* SHORT CLIPS + DOWNLOADS */
     .clip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.4rem;margin-bottom:2.5rem}
     .clip-card{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:1rem;display:flex;flex-direction:column;gap:1rem;transition:.3s}
@@ -405,7 +422,7 @@
     }
     @media(prefers-reduced-motion:reduce){.so-card,.so-card.is-active .so-num,.so-card.is-active .so-cap>*{animation:none!important;transition:none!important}}
 
-    /* WEB APP GRID / DEMO */
+    /* WEB APP DEMO */
     .demo-wrap{display:grid;gap:2.4rem 3rem;width:100%;max-width:1240px;margin:3.5rem auto 0;padding:2.5rem 0 0;border-top:1px solid var(--border);align-items:start}
     .demo-copy{text-align:center;max-width:560px;margin:0 auto;width:100%;min-width:0}
     .demo-live{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);border:1px solid var(--border);padding:.35rem .9rem;border-radius:60px;margin-bottom:1.2rem;background:var(--panel)}
@@ -475,7 +492,7 @@
       .browser-url{font-size:.58rem}
     }
 
-    /* APP GALLERY NOTE: testimonials */
+    /* TESTIMONIALS */
     .tm{margin:3.5rem auto 0;max-width:1240px;width:100%}
     .tm-head{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.6rem}
     .tm-kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
@@ -499,7 +516,6 @@
     .tm-gallery .tm-shot{filter:blur(6px) saturate(.7);opacity:.55}
     .tm-gallery .tm-shot:hover,
     .tm-gallery .tm-shot:focus-visible{filter:none;opacity:1}
-    .tm-gallery:hover .tm-shot:not(:hover){filter:blur(6px) saturate(.7);opacity:.55}
     .tm-gallery:hover .tm-shot:not(:hover){filter:blur(6px) saturate(.7);opacity:.55}
     .tm-nav{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:1.4rem}
     .tm-arrow{width:46px;height:46px;border-radius:50%;border:none;background:var(--panel);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,transform .3s}
@@ -555,14 +571,13 @@
     @media(max-width:900px){.comments-grid{grid-template-columns:1fr}.comment-list-wrapper{order:-1}}
     @media(max-width:640px){.form-card,.comment-list-wrapper{padding:1.1rem}.field input,.field textarea{font-size:16px}}
 
-    /* EXPLORE MORE (FUNNEL) */
+    /* EXPLORE MORE */
     .fc-section{padding:clamp(3rem,6vw,5rem) 0;position:relative;overflow:hidden}
     .fc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:center}
     .fc-visual{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;padding-top:clamp(80px,9vw,110px)}
     .fc-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--display);font-weight:900;font-size:clamp(4.5rem,13vw,11rem);line-height:.8;color:rgba(128,128,128,.06);white-space:nowrap;text-transform:uppercase;pointer-events:none;user-select:none;z-index:0}
     .fc-img-wrap{position:relative;z-index:2;width:100%;max-width:440px;will-change:transform}
     .fc-img{display:block;width:100%;height:auto;object-fit:contain;object-position:bottom}
-    /* Bubble sits in its own band above the photo, so it never covers the face */
     .fc-bubble{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;will-change:transform;width:max-content;max-width:90%}
     .fc-bubble .speech-bubble-wrap{position:relative;top:auto;right:auto;animation:floatBubble 4s ease-in-out infinite}
     .speech-bubble{background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--accent);padding:1rem 1.6rem;border-radius:24px;border-bottom-left-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:inline-flex;align-items:center;position:relative}
@@ -598,7 +613,7 @@
 
     /* CONTACT */
     .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.6rem}
-    .contact-info-card,.form-card{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:1.4rem}
+    .contact-info-card,.form-card.contact-form{background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:1.4rem}
     .contact-info-card h3{font-family:var(--display);font-size:1.6rem;text-transform:uppercase;margin-bottom:1rem}
     .contact-info-card>p{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
     .contact-line{display:flex;align-items:center;gap:.9rem;padding:.7rem 0;border-top:1px solid rgba(var(--accent-rgb),.14);font-size:.92rem;transition:.2s;overflow-wrap:anywhere}
@@ -618,7 +633,7 @@
     @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
     @media(max-width:640px){
       .form-row{grid-template-columns:1fr}
-      .contact-info-card,.form-card{padding:1.1rem}
+      .contact-info-card,.form-card.contact-form{padding:1.1rem}
       .contact-line{font-size:.88rem}
       .svc-top{margin-bottom:1.4rem}
     }
@@ -679,7 +694,7 @@
       .wa-float{bottom:.7rem;right:.7rem;width:50px;height:50px;font-size:1.3rem}
     }
 
-    /* CURSOR */
+    /* CURSOR + BACKGROUND */
     .cursor-aura,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;opacity:0;will-change:transform}
     .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px rgba(var(--accent-rgb),.95);transform:translate3d(var(--cx,-100px),var(--cy,-100px),0);transition:opacity .3s;z-index:9999}
     .cursor-dot.on{opacity:1}
@@ -694,17 +709,17 @@
     @media(pointer:coarse){.cursor-aura,.cursor-dot{display:none!important}}
     @media(prefers-reduced-motion:reduce){.reveal,.reveal-left,.reveal-right,.reveal-scale,.reveal-x-left{filter:none;transition:opacity .3s;transform:none!important}.scroll-progress,.tools-track{animation:none}}
 
-    /* PROJECT SECTION WRAPPERS (full width, same gutter as other sections) */
-    .project-wrap{max-width:none;padding:0 var(--gutter)}
-    .project-wrap .app-block{max-width:var(--maxw);margin-left:auto;margin-right:auto}
-    /* CM WORDMARK */
-    .wordmark{display:inline-flex;align-items:baseline;font-family:var(--display);font-weight:900;font-size:1.9rem;line-height:1;letter-spacing:.02em;margin-left:.6rem;text-transform:uppercase}
-    .wordmark .wm-c{color:#ffffff}
-    .wordmark .wm-m{color:var(--accent);margin-left:.08em;position:relative}
-    .wordmark .wm-m::after{content:"";position:absolute;left:0;right:0;bottom:-.18em;height:3px;background:var(--accent);border-radius:2px}
-    html[data-theme="light"] .wordmark .wm-c{color:#19130f}
-    .nav-mark{gap:.2rem}
-    @media(max-width:700px){.wordmark{font-size:1.5rem;margin-left:.4rem}}
+    /* POS INTRO */
+    .pos-intro{margin-bottom:0;max-width:540px}
+    .pos-intro-tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--body);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.3);background:rgba(var(--accent-rgb),.06);padding:.35rem .9rem;border-radius:60px;margin-bottom:1.1rem}
+    .pos-intro-tag i{font-size:.65rem}
+    .pos-intro-title{font-family:var(--body);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1.25;letter-spacing:-.02em;color:var(--text);margin:0}
+    .pos-intro-title span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .pos-intro-sub{font-family:var(--body);font-size:1rem;color:var(--muted);line-height:1.6;margin-top:.9rem;max-width:460px}
+    @media(max-width:700px){.pos-intro-title{font-size:1.25rem}.pos-intro-sub{font-size:.92rem}}
+
+    /* COMMENTS (service lists) */
+    .svc-comments-list{max-height:400px;overflow-y:auto;padding-right:.5rem}
   </style>
 </head>
 <body>
@@ -715,11 +730,12 @@
 <!-- NAV -->
 <nav class="nav" id="mainNav">
   <div class="wrap">
-        <a href="#top" class="nav-mark"><img src="nav.png" alt="CM logo" class="brand-logo" /><span class="wordmark" aria-label="CM"><span class="wm-c">C</span><span class="wm-m">M</span></span></a>
+    <a href="#top" class="nav-mark"><img src="nav.png" alt="CM logo" class="brand-logo" /><span class="wordmark" aria-label="CM"><span class="wm-c">C</span><span class="wm-m">M</span></span></a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#excel">Excel</a></li>
-        <li><a href="#downloads">Templates</a></li>
+        <li><a href="#admin">Admin Support</a></li>
+        <li><a href="#data">Data</a></li>
         <li><a href="#web-apps">Web Apps</a></li>
         <li><a href="#m365">Microsoft 365</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -730,12 +746,11 @@
     </div>
   </div>
   <div class="nav-mobile" id="navMobile">
-    <a href="#excel">Excel</a>
-    <a href="#downloads">Templates</a>
-    <a href="#web-apps">Web Apps</a>
-    <a href="#inventory">POS Application</a>
-    <a href="#portfolio">Login System</a>
-    <a href="#m365">Microsoft 365</a>
+    <a href="#excel">Excel &amp; Automation</a>
+    <a href="#admin">Virtual Assistant &amp; Admin</a>
+    <a href="#data">Data &amp; Reporting</a>
+    <a href="#web-apps">Web Applications</a>
+    <a href="#m365">Microsoft 365 &amp; Support</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -753,18 +768,18 @@
         <div class="hs-item"><span class="hs-label">Downloads</span><span class="hs-num" data-stat="downloads">0</span></div>
         <div class="hs-item"><span class="hs-label">Comments</span><span class="hs-num" data-stat="comments">0</span></div>
       </div>
-      <div class="hero-available"><span class="dot-green"></span> Available for projects</div>
+      <div class="hero-available"><span class="dot-green"></span> Available for remote work</div>
     </div>
     <div class="bottom-row">
       <div class="editorial-left-text">
         <span class="editorial-script">Hey, I'm</span>
         <h2 class="editorial-name">Courteny<br>Madronero</h2>
-        <p class="editorial-desc">Excel Specialist | Virtual Admin Assistant | Web App Builder</p>
+        <p class="editorial-desc">Advanced Excel | Virtual Assistant | Administrative Support</p>
         <div class="editorial-badges">OPEN FOR<br>REMOTE ROLES</div>
       </div>
       <div class="editorial-right-box">
         <span>Remote</span>
-        <span class="acc">Admin Support</span>
+        <span class="acc">Virtual Assistant</span>
       </div>
     </div>
   </div>
@@ -780,7 +795,7 @@
 
 <!-- TOOLS MARQUEE -->
 <section class="tools-band" aria-label="Tools and technologies">
-  <p class="band-label">Tools &amp; Tech I Work With</p>
+  <p class="band-label">Tools &amp; Software I Work With</p>
   <div class="tools-marquee"><div class="tools-track" id="toolsTrackA"></div></div>
   <div class="tools-marquee"><div class="tools-track reverse" id="toolsTrackB"></div></div>
 </section>
@@ -795,31 +810,49 @@
 
     <div class="so" id="soCarousel">
       <div class="so-stage" aria-roledescription="carousel" aria-label="Services I offer">
-        <article class="so-card" aria-label="Service 1 of 3">
+        <article class="so-card" aria-label="Service 1 of 5">
           <div class="so-num">01</div>
           <div class="so-cap">
             <span class="so-kicker">Formulas · Dashboards · VBA</span>
-            <h3>Excel Tutorials &amp; Templates</h3>
-            <p>Beginner to advanced Excel tutorials, reels and downloadable templates that keep daily operations organized.</p>
-            <a class="so-link" href="#excel">View service <i class="fas fa-arrow-right"></i></a>
+            <h3>Excel &amp; Automation</h3>
+            <p>Formula tutorials, dashboards and spreadsheet automation that keep records accurate and reports easy to read.</p>
+            <a class="so-link" href="#excel">View section <i class="fas fa-arrow-right"></i></a>
           </div>
         </article>
-        <article class="so-card" aria-label="Service 2 of 3">
+        <article class="so-card" aria-label="Service 2 of 5">
           <div class="so-num">02</div>
           <div class="so-cap">
-            <span class="so-kicker">POS · Login · Web apps</span>
-            <h3>Web App Building</h3>
-            <p>Mobile POS and employee login apps, planned and built without being a full-stack developer.</p>
-            <a class="so-link" href="#web-apps">View service <i class="fas fa-arrow-right"></i></a>
+            <span class="so-kicker">Email · Scheduling · Documents</span>
+            <h3>Virtual Assistant &amp; Admin</h3>
+            <p>Organized administrative support for inboxes, calendars, documents, presentations and recurring office tasks.</p>
+            <a class="so-link" href="#admin">View section <i class="fas fa-arrow-right"></i></a>
           </div>
         </article>
-        <article class="so-card" aria-label="Service 3 of 3">
+        <article class="so-card" aria-label="Service 3 of 5">
           <div class="so-num">03</div>
           <div class="so-cap">
+            <span class="so-kicker">Data entry · Cleaning · Reports</span>
+            <h3>Data Management &amp; Reporting</h3>
+            <p>Accurate data entry, cleaning with Power Query, validation rules and clear summary reports.</p>
+            <a class="so-link" href="#data">View section <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="so-card" aria-label="Service 4 of 5">
+          <div class="so-num">04</div>
+          <div class="so-cap">
+            <span class="so-kicker">AI-assisted · Additional skill</span>
+            <h3>Web Applications</h3>
+            <p>Practical business apps built with AI-assisted coding tools, from workflow planning to a working demo.</p>
+            <a class="so-link" href="#web-apps">View section <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="so-card" aria-label="Service 5 of 5">
+          <div class="so-num">05</div>
+          <div class="so-cap">
             <span class="so-kicker">Office · Email · Remote setup</span>
-            <h3>Microsoft 365 Installation</h3>
-            <p>Remote installation and activation of Microsoft 365 apps, so you can start working without leaving your home or office.</p>
-            <a class="so-link" href="#m365">View service <i class="fas fa-arrow-right"></i></a>
+            <h3>Microsoft 365 &amp; Support</h3>
+            <p>Remote installation, activation and basic setup of Microsoft 365 apps, so you can start working without leaving home or office.</p>
+            <a class="so-link" href="#m365">View section <i class="fas fa-arrow-right"></i></a>
           </div>
         </article>
       </div>
@@ -832,30 +865,33 @@
   </div>
 </section>
 
-<!-- SERVICE 01 · EXCEL -->
+<!-- 01 · EXCEL & AUTOMATION -->
 <section class="svc bleed" id="excel">
   <div class="wrap">
     <div class="excel-modern-split">
       <div class="excel-content-box reveal-x-left">
-        <span class="sec-num"><b>01</b> / Excel Skills</span>
+        <span class="sec-num"><b>01</b> / Excel &amp; Automation</span>
         <h2>Excel<br/><span class="hl-amber">tutorials.</span></h2>
-        <p>These practical Excel tutorials show how I keep daily operations and inventory workflows organized and error-free. Step-by-step walkthroughs cover smart formulas (XLOOKUP, SUMIFS), dynamic dashboards and VBA automation, built to remove repetitive work and deliver reliable data for busy in-office or remote teams.</p>
+        <p>Step-by-step tutorials on the formulas, lookups, dashboards and automation I use to keep daily operations organized. Each walkthrough is built around a practical task: tracking inventory, summarizing sales, or cleaning up a messy data set.</p>
         <div class="v-list-carousel excel-list-carousel">
           <div class="v-list-track">
             <div class="v-list-item"><i class="fas fa-check-circle"></i> Formulas, lookups and pivot tables</div>
             <div class="v-list-item"><i class="fas fa-check-circle"></i> Data validation and clean data entry</div>
+            <div class="v-list-item"><i class="fas fa-check-circle"></i> Power Query and data cleaning</div>
             <div class="v-list-item"><i class="fas fa-check-circle"></i> Macros and VBA automation</div>
-            <div class="v-list-item"><i class="fas fa-check-circle"></i> Dashboards, analytics and reporting</div>
+            <div class="v-list-item"><i class="fas fa-check-circle"></i> Dashboards and reporting</div>
             <div class="v-list-item"><i class="fas fa-check-circle"></i> Formulas, lookups and pivot tables</div>
             <div class="v-list-item"><i class="fas fa-check-circle"></i> Data validation and clean data entry</div>
+            <div class="v-list-item"><i class="fas fa-check-circle"></i> Power Query and data cleaning</div>
             <div class="v-list-item"><i class="fas fa-check-circle"></i> Macros and VBA automation</div>
-            <div class="v-list-item"><i class="fas fa-check-circle"></i> Dashboards, analytics and reporting</div>
+            <div class="v-list-item"><i class="fas fa-check-circle"></i> Dashboards and reporting</div>
           </div>
         </div>
         <div class="chip-row">
           <span><i class="fas fa-table"></i> XLOOKUP</span>
           <span><i class="fas fa-table"></i> SUMIFS</span>
           <span><i class="fas fa-table"></i> Pivot tables</span>
+          <span><i class="fas fa-table"></i> Power Query</span>
           <span><i class="fas fa-table"></i> Data validation</span>
           <span><i class="fas fa-table"></i> Dashboards</span>
           <span><i class="fas fa-table"></i> VBA macros</span>
@@ -894,7 +930,7 @@
         </div>
         <div class="clip-info">
           <h4>Dynamic Search</h4>
-          <p>Multiple columns search by specific keyword using the Filter function.</p>
+          <p>Multiple columns searched by keyword using the Filter function.</p>
         </div>
       </article>
       <article class="clip-card reveal-x-left" style="transition-delay:.08s">
@@ -904,7 +940,7 @@
         </div>
         <div class="clip-info">
           <h4>Simple Inventory Tracker</h4>
-          <p>Make your inventory automated and more efficient.</p>
+          <p>Automate stock tracking so the numbers update themselves.</p>
         </div>
       </article>
       <article class="clip-card reveal-x-left" style="transition-delay:.16s">
@@ -919,7 +955,7 @@
       </article>
     </div>
 
-    <h3 class="sub-head reveal-x-left" id="downloads"><i class="fas fa-file-excel"></i> Free to Download</h3>
+    <h3 class="sub-head reveal-x-left" id="downloads"><i class="fas fa-file-excel"></i> Free Excel Templates</h3>
     <div class="downloads-grid">
       <article class="dl-card reveal-x-left" data-file="inventory-system">
         <div class="dl-head">
@@ -949,7 +985,7 @@
 
       <article class="dl-card reveal-x-left" data-file="data-entry-template" style="transition-delay:.16s">
         <div class="dl-head"><div class="dl-icon"><i class="fas fa-file-excel"></i></div><div><h3>Beginner to Advanced Formulas</h3><span class="dl-meta">XLSX · 96 KB</span></div></div>
-        <p class="dl-desc">Learn and master Excel formulas from basic to advanced levels.</p>
+        <p class="dl-desc">Learn and practice Excel formulas from basic to advanced levels.</p>
         <div class="dl-tags"><span>Formulas</span><span>Excel</span></div>
         <div class="dl-bottom">
           <a class="dl-btn" href="files/Beginner-to-Advanced-Formulas.xlsx" download="Beginner-to-Advanced-Formulas.xlsx"><i class="fas fa-download"></i> Download</a>
@@ -960,19 +996,111 @@
   </div>
 </section>
 
-<!-- SERVICE 02 · WEB APP BUILDING -->
+<!-- 02 · VIRTUAL ASSISTANT & ADMIN -->
+<section class="svc bleed" id="admin">
+  <div class="wrap">
+    <div class="svc-top">
+      <div class="reveal-x-left">
+        <span class="sec-num"><b>02</b> / Virtual Assistant &amp; Admin Support</span>
+        <h2>Organized<br/><span class="hl-amber">support.</span></h2>
+      </div>
+      <div class="svc-copy reveal-x-left" style="transition-delay:.08s">
+        <p>I help busy teams and business owners stay on top of the administrative work that takes time away from what matters most: email, calendars, documents, records and reports.</p>
+      </div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-card reveal-x-left">
+        <div class="skill-num">01</div>
+        <i class="fas fa-envelope-open-text"></i>
+        <h4>Email &amp; Calendar</h4>
+        <p>Inbox sorting, follow-up reminders, meeting scheduling and calendar coordination.</p>
+        <div class="skill-tags"><span>Outlook</span><span>Google Workspace</span></div>
+      </div>
+      <div class="skill-card reveal-x-left" style="transition-delay:.08s">
+        <div class="skill-num">02</div>
+        <i class="fas fa-file-word"></i>
+        <h4>Documents &amp; Presentations</h4>
+        <p>Formatting reports, letters and proposals in Word, and building clean slides in PowerPoint.</p>
+        <div class="skill-tags"><span>Word</span><span>PowerPoint</span></div>
+      </div>
+      <div class="skill-card reveal-x-left" style="transition-delay:.16s">
+        <div class="skill-num">03</div>
+        <i class="fas fa-keyboard"></i>
+        <h4>Data Entry &amp; Records</h4>
+        <p>Accurate, consistent entry of customer, inventory and admin records, with regular checks for errors.</p>
+        <div class="skill-tags"><span>Excel</span><span>Google Sheets</span></div>
+      </div>
+      <div class="skill-card reveal-x-left" style="transition-delay:.24s">
+        <div class="skill-num">04</div>
+        <i class="fas fa-list-check"></i>
+        <h4>Task &amp; Process Organization</h4>
+        <p>Recurring checklists, tracking sheets and simple workflows so nothing gets missed.</p>
+        <div class="skill-tags"><span>Excel</span><span>Microsoft 365</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · DATA MANAGEMENT & REPORTING -->
+<section class="svc bleed" id="data">
+  <div class="wrap">
+    <div class="svc-top">
+      <div class="reveal-x-left">
+        <span class="sec-num"><b>03</b> / Data Management &amp; Reporting</span>
+        <h2>Clean data.<br/><span class="hl-amber">Clear reports.</span></h2>
+      </div>
+      <div class="svc-copy reveal-x-left" style="transition-delay:.08s">
+        <p>From messy exports to dashboards a manager can read in a minute. I organize the data, check it, and present it in a form people can act on.</p>
+      </div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-card reveal-x-left">
+        <div class="skill-num">01</div>
+        <i class="fas fa-broom"></i>
+        <h4>Data Cleaning</h4>
+        <p>Removing duplicates, fixing formats and standardizing entries so the data can be trusted.</p>
+        <div class="skill-tags"><span>Power Query</span><span>Text functions</span></div>
+      </div>
+      <div class="skill-card reveal-x-left" style="transition-delay:.08s">
+        <div class="skill-num">02</div>
+        <i class="fas fa-chart-pie"></i>
+        <h4>Dashboards &amp; Reporting</h4>
+        <p>Summary sheets and dashboards with pivot tables and charts for sales, stock and admin tracking.</p>
+        <div class="skill-tags"><span>Pivot tables</span><span>Charts</span></div>
+      </div>
+      <div class="skill-card reveal-x-left" style="transition-delay:.16s">
+        <div class="skill-num">03</div>
+        <i class="fas fa-shield-halved"></i>
+        <h4>Validation &amp; Organization</h4>
+        <p>Dropdowns, input rules and structured tables that prevent errors at the point of entry.</p>
+        <div class="skill-tags"><span>Data validation</span><span>Tables</span></div>
+      </div>
+      <div class="skill-card reveal-x-left" style="transition-delay:.24s">
+        <div class="skill-num">04</div>
+        <i class="fas fa-gears"></i>
+        <h4>Excel Automation</h4>
+        <p>VBA macros that repeat routine steps, such as formatting, consolidating sheets or generating reports.</p>
+        <div class="skill-tags"><span>VBA</span><span>Macros</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · WEB APPLICATIONS (ADDITIONAL SKILL) -->
 <section class="svc bleed" id="web-apps">
   <div class="wrap">
     <div class="svc-top">
       <div class="reveal-x-left">
-        <span class="sec-num"><b>02</b> / Web App Building</span>
-        <h2>Apps that<br/><span class="hl-amber">run a business.</span></h2>
+        <span class="sec-num"><b>04</b> / Web Applications · Additional Skill</span>
+        <h2>AI-assisted<br/><span class="hl-amber">web apps.</span></h2>
       </div>
       <div class="svc-copy reveal-x-left" style="transition-delay:.08s">
         <div class="pos-intro">
-          <span class="pos-intro-tag"><i class="fas fa-bolt"></i> Smart Development Through AI-Assisted Coding</span>
-          <p class="pos-intro-title">⚡ AI-Assisted Web App Development <span>I specialize in transforming business ideas and everyday operational challenges into practical, user-friendly web applications.</span></p>
-          <p class="pos-intro-sub"></p>
+          <span class="pos-intro-tag"><i class="fas fa-bolt"></i> AI-Assisted Web Application Development</span>
+          <p class="pos-intro-title">I enjoy exploring web development and building practical applications using AI-assisted coding tools.</p>
+          <p class="pos-intro-sub">I understand application workflows, interface structures, and basic development concepts, and I use AI tools such as Claude, ChatGPT and Cursor to help translate ideas into functional web applications.</p>
         </div>
       </div>
     </div>
@@ -981,44 +1109,44 @@
       <div class="skill-card reveal-x-left">
         <div class="skill-num">01</div>
         <i class="fas fa-diagram-project"></i>
-        <h4>Workflow mapping</h4>
-        <p>Understanding what the business needs.</p>
+        <h4>Workflow Planning</h4>
+        <p>Turning a business routine into clear screens, roles and steps before building begins.</p>
       </div>
       <div class="skill-card reveal-x-left" style="transition-delay:.08s">
         <div class="skill-num">02</div>
         <i class="fas fa-wand-magic-sparkles"></i>
-        <h4>AI-Assisted Development</h4>
-        <p>Turning requirements into functional applications.</p>
+        <h4>AI-Assisted Building</h4>
+        <p>Using AI tools to help write and assemble the code, then testing and adjusting the result.</p>
         <div class="skill-tags"><span>Claude</span><span>ChatGPT</span><span>Cursor</span></div>
       </div>
       <div class="skill-card reveal-x-left" style="transition-delay:.16s">
         <div class="skill-num">03</div>
         <i class="fas fa-database"></i>
-        <h4>Data &amp; System Integration</h4>
-        <p>Understanding databases, authentication, and data flow.</p>
-        <div class="skill-tags"><span>Firebase</span><span>Firestore</span><span>Auth</span></div>
+        <h4>Data &amp; Access Basics</h4>
+        <p>Understanding how records are stored, how staff sign in, and how data moves through an app.</p>
+        <div class="skill-tags"><span>Firebase</span><span>Authentication</span></div>
       </div>
       <div class="skill-card reveal-x-left" style="transition-delay:.24s">
         <div class="skill-num">04</div>
         <i class="fas fa-mobile-screen-button"></i>
-        <h4>Testing &amp; Deployment</h4>
-        <p>Refining, testing, and delivering responsive applications.</p>
+        <h4>Testing &amp; Demos</h4>
+        <p>Checking layouts on phone and desktop, then publishing a live demo people can try.</p>
         <div class="skill-tags"><span>Responsive</span><span>GitHub Pages</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECT 2A · MOBILE POS APPLICATION -->
+<!-- PROJECT 4A · MOBILE POS APPLICATION -->
 <div class="project-wrap">
 <div class="app-block" id="inventory">
-  <span class="app-tag reveal-x-left"><i class="fas fa-cash-register"></i> Project 2A · Web App</span>
+  <span class="app-tag reveal-x-left"><i class="fas fa-cash-register"></i> Project 4A · Web App</span>
   <h3 class="app-title reveal-x-left">Mobile <span>POS</span> application</h3>
-  <p class="app-lede reveal-x-left">For retail, wholesale and sari-sari stores: sales, inventory and reports in one app, with real-time stock monitoring, barcode scanning and GCash / Maya support.</p>
+  <p class="app-lede reveal-x-left">A sales and inventory app for retail, wholesale and sari-sari stores, with stock monitoring, barcode scanning and GCash / Maya support.</p>
 
   <div class="svc-split">
     <div class="svc-text reveal-x-left" style="transition-delay:.08s">
-      <p>I build mobile point-of-sale applications that make it easier to manage sales and inventory in real time.</p>
+      <p>Built with AI-assisted coding and tested as a live demo, so store owners can see how sales and stock would be managed day to day.</p>
       <div class="v-list-carousel">
         <div class="v-list-track">
           <div class="v-list-item"><i class="fas fa-circle"></i> Login security</div>
@@ -1122,7 +1250,7 @@
           <h4 style="font-family:var(--display);font-size:1.3rem;">Recent comments</h4>
           <span style="font-family:var(--mono);font-size:.75rem;color:var(--muted-dim)"><i class="fas fa-comments"></i> POS App</span>
         </div>
-        <div class="svc-comments-list" data-svc-comments="pos" style="max-height:400px;overflow-y:auto;padding-right:.5rem;">
+        <div class="svc-comments-list" data-svc-comments="pos" style="padding-right:.5rem;">
           <p style="color:var(--muted-dim);text-align:center;padding:1rem;">Loading comments...</p>
         </div>
       </div>
@@ -1237,20 +1365,21 @@
 </div>
 </div>
 
-<!-- PROJECT 2B · EMPLOYEE LOGIN SYSTEM -->
+<!-- PROJECT 4B · EMPLOYEE LOGIN & ATTENDANCE SYSTEM -->
 <div class="project-wrap">
 <div class="app-block" id="portfolio">
-  <span class="app-tag reveal-x-left"><i class="fas fa-user-lock"></i> Project 2B · Web App</span>
-  <h3 class="app-title reveal-x-left">Employee <span>login</span> system</h3>
-  <p class="app-lede reveal-x-left">A secure staff login app for managing accounts, roles and access, built to keep every record organized, verified and easy to monitor.</p>
+  <span class="app-tag reveal-x-left"><i class="fas fa-user-lock"></i> Project 4B · Web App</span>
+  <h3 class="app-title reveal-x-left">Employee <span>login</span> &amp; attendance</h3>
+  <p class="app-lede reveal-x-left">A staff login and attendance app for managing accounts, roles, access and daily time records, built to keep staff information organized and easy to monitor.</p>
 
   <div class="svc-split">
     <div class="svc-text reveal-x-left" style="transition-delay:.08s">
-      <p>Staff accounts, roles and approvals in one place, so HR and admins always know who has access to what.</p>
+      <p>Staff accounts, roles, approvals and attendance records in one place, so admins can see who has access and who is on duty.</p>
       <div class="v-list-carousel">
         <div class="v-list-track">
           <div class="v-list-item"><i class="fas fa-circle"></i> Secure employee login and authentication</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Role-based access (admin, staff, viewer)</div>
+          <div class="v-list-item"><i class="fas fa-circle"></i> Attendance and hours logged</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Employee profile and record management</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Account approval and verification</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Password reset and recovery flow</div>
@@ -1259,6 +1388,7 @@
           <div class="v-list-item"><i class="fas fa-circle"></i> Clean dashboard for HR and admins</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Secure employee login and authentication</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Role-based access (admin, staff, viewer)</div>
+          <div class="v-list-item"><i class="fas fa-circle"></i> Attendance and hours logged</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Employee profile and record management</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Account approval and verification</div>
           <div class="v-list-item"><i class="fas fa-circle"></i> Password reset and recovery flow</div>
@@ -1267,17 +1397,17 @@
           <div class="v-list-item"><i class="fas fa-circle"></i> Clean dashboard for HR and admins</div>
         </div>
       </div>
-      <a class="cta-btn cta-solid" href="https://wa.me/966569226173?text=Hi%20Courteny%2C%20I%27d%20like%20an%20employee%20login%20system" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> For more inquiry</a>
+      <a class="cta-btn cta-solid" href="https://wa.me/966569226173?text=Hi%20Courteny%2C%20I%27d%20like%20an%20employee%20login%20and%20attendance%20system" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> For more inquiry</a>
     </div>
 
     <div class="reveal-x-left" style="transition-delay:.16s">
       <div class="portrait-stage--lg">
         <div class="portrait-bg-text">LOGIN</div>
-        <img src="ai4.png" class="portrait-img is-color" alt="Employee login system" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600&h=800'; this.style.filter='grayscale(100%) contrast(1.1)';" />
+        <img src="ai4.png" class="portrait-img is-color" alt="Employee login and attendance system" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600&h=800'; this.style.filter='grayscale(100%) contrast(1.1)';" />
         <div class="portrait-label pl-top-right">Secure<br>Access</div>
         <div class="portrait-label pl-top-left">Role<br>Management</div>
         <div class="portrait-label pl-mid-left">Employee<br>Records</div>
-        <div class="portrait-label pl-mid-right">Audit<br>Logs</div>
+        <div class="portrait-label pl-mid-right">Attendance<br>Logs</div>
       </div>
     </div>
   </div>
@@ -1326,7 +1456,7 @@
     <div class="demo-copy reveal-x-left">
       <span class="demo-live"><span class="dot-green"></span> Live demo</span>
       <h3 class="demo-title"><i class="fas fa-mobile-screen-button"></i> Try the Login System</h3>
-      <p>Explore the app live. Sign up as an employee, get approved, log in with your credentials and access your personalized dashboard.</p>
+      <p>Explore the app live. Sign up as an employee, get approved, log in with your credentials and access your dashboard.</p>
       <a class="cta-btn cta-line" href="https://kurt-face-flow.base44.app" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Open full demo</a>
       <p class="demo-note">Preview not loading? <a href="https://kurt-face-flow.base44.app" target="_blank" rel="noopener">Open the demo in a new tab</a>.</p>
     </div>
@@ -1359,31 +1489,35 @@
       <li class="demo-step is-active" tabindex="0" data-step="1"><span class="step-num">01</span><div class="step-body"><strong>Sign up</strong><p>Create your employee account with your details.</p></div></li>
       <li class="demo-step" tabindex="0" data-step="2"><span class="step-num">02</span><div class="step-body"><strong>Admin approves</strong><p>The admin reviews and approves your account.</p></div></li>
       <li class="demo-step" tabindex="0" data-step="3"><span class="step-num">03</span><div class="step-body"><strong>Log in</strong><p>Sign in with your approved credentials.</p></div></li>
-      <li class="demo-step" tabindex="0" data-step="4"><span class="step-num">04</span><div class="step-body"><strong>Access your dashboard</strong><p>View your profile, records and assigned tasks.</p></div></li>
+      <li class="demo-step" tabindex="0" data-step="4"><span class="step-num">04</span><div class="step-body"><strong>Access your dashboard</strong><p>View your profile, records and attendance.</p></div></li>
       <li class="demo-step" tabindex="0" data-step="5"><span class="step-num">05</span><div class="step-body"><strong>Manage your account</strong><p>Update details and reset password when needed.</p></div></li>
     </ol>
   </div>
 </div>
 </div>
 
-<!-- SERVICE 03 · MICROSOFT 365 -->
+<!-- 05 · MICROSOFT 365 & TECHNICAL SUPPORT -->
 <section class="svc bleed" id="m365">
   <div class="wrap">
     <div class="svc-split">
       <div class="svc-text reveal-x-left" style="transition-delay:.08s">
         <div style="margin-bottom:1.6rem;">
-          <span class="sec-num"><b>03</b> / Service</span>
+          <span class="sec-num"><b>05</b> / Microsoft 365 &amp; Technical Support</span>
           <h2>MS Office Remote<br/><span class="hl-amber">installation.</span></h2>
         </div>
-        <p>I install and set up Microsoft 365 remotely, so you can get everything running without leaving your home or office.</p>
+        <p>I install and set up Microsoft 365 remotely, and help with everyday productivity tools so you can get working without leaving your home or office.</p>
         <div class="v-list-carousel">
           <div class="v-list-track">
             <div class="v-list-item"><i class="fas fa-circle"></i> Microsoft 365 apps installation (Word, Excel, PowerPoint, Outlook)</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Account sign-in and license activation</div>
+            <div class="v-list-item"><i class="fas fa-circle"></i> Outlook email setup</div>
+            <div class="v-list-item"><i class="fas fa-circle"></i> Word and PowerPoint basics</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Remote installation</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Windows and Mac support</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Microsoft 365 apps installation (Word, Excel, PowerPoint, Outlook)</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Account sign-in and license activation</div>
+            <div class="v-list-item"><i class="fas fa-circle"></i> Outlook email setup</div>
+            <div class="v-list-item"><i class="fas fa-circle"></i> Word and PowerPoint basics</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Remote installation</div>
             <div class="v-list-item"><i class="fas fa-circle"></i> Windows and Mac support</div>
           </div>
@@ -1424,14 +1558,14 @@
 
       <div class="fc-text reveal-x-right" data-parallax="-0.06">
         <h2>EXPLORE<br><span>MORE!</span></h2>
-        <p>Let's create something amazing together.</p>
+        <p>Let's organize something together.</p>
         <button class="fc-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
           <span>WORK WITH ME</span>
           <i class="fas fa-arrow-right"></i>
         </button>
         <div class="fc-sub">
-          EXCEL SOLUTIONS / WEB APPS / MICROSOFT 365 SETUP
-          <strong>Available for select projects worldwide.</strong>
+          EXCEL &amp; AUTOMATION / VIRTUAL ASSISTANT / DATA REPORTING / MICROSOFT 365
+          <strong>Available for remote projects and roles.</strong>
         </div>
       </div>
     </div>
@@ -1443,11 +1577,11 @@
   <div class="wrap">
     <div class="svc-top" style="margin-bottom:2.2rem">
       <div class="reveal-x-left">
-        <span class="sec-num"><b>04</b> / Contact</span>
-        <h2>Let's build<br/><span class="hl-amber">something.</span></h2>
+        <span class="sec-num"><b>06</b> / Contact</span>
+        <h2>Let's get<br/><span class="hl-amber">organized.</span></h2>
       </div>
       <div class="svc-copy reveal-x-left" style="transition-delay:.08s">
-        <p>Open to full-time, remote, and project-based admin work. The fastest reply is on WhatsApp.</p>
+        <p>Open to remote Virtual Assistant, administrative, data entry and Excel projects. The fastest reply is on WhatsApp.</p>
         <a class="cta-btn cta-solid" href="https://wa.me/966569226173" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> +966 569 226 173</a>
       </div>
     </div>
@@ -1464,14 +1598,14 @@
           <a href="https://www.youtube.com/@KurtCreates1994" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
       </div>
-      <form class="form-card reveal-x-left" style="transition-delay:.08s" id="contactForm" action="https://formspree.io/f/mzdqvwqy" method="POST">
+      <form class="form-card contact-form reveal-x-left" style="transition-delay:.08s" id="contactForm" action="https://formspree.io/f/mzdqvwqy" method="POST">
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" />
         <div class="form-row">
           <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Your name" required /></div>
           <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" placeholder="you@email.com" required /></div>
         </div>
         <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text" placeholder="What's this about?" required /></div>
-        <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Tell me about the spreadsheet, app or setup you need..." required></textarea></div>
+        <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Tell me about the spreadsheet, admin support or setup you need..." required></textarea></div>
         <button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-paper-plane"></i> Send message</button>
         <div class="form-msg" id="formMsg"></div>
       </form>
@@ -1483,7 +1617,7 @@
 <footer class="site-footer reveal">
   <div class="sf-inner">
     <div class="sf-top">
-            <a href="#top" class="sf-mark" aria-label="Back to top"><img src="nav.png" alt="CM logo" class="brand-logo brand-logo--footer" /><span class="wordmark" aria-label="CM"><span class="wm-c">C</span><span class="wm-m">M</span></span></a>
+      <a href="#top" class="sf-mark" aria-label="Back to top"><img src="nav.png" alt="CM logo" class="brand-logo brand-logo--footer" /><span class="wordmark" aria-label="CM"><span class="wm-c">C</span><span class="wm-m">M</span></span></a>
       <p class="sf-tag" id="footerTag">Be systematic</p>
       <a href="#top" class="sf-up" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
     </div>
@@ -1495,19 +1629,20 @@
       <a class="sf-icon" href="https://wa.me/966569226173" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
       <a class="sf-icon" href="mailto:madronerokurt04@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
     </div>
-    <p class="sf-catch">Smart spreadsheets. Simple systems.<br>Built to run your business.</p>
+    <p class="sf-catch">Smart spreadsheets. Organized admin. Clear data.<br>Built to support your business.</p>
 
     <nav class="sf-links" aria-label="Footer navigation">
       <a href="#excel">Excel</a>
+      <a href="#admin">Admin Support</a>
+      <a href="#data">Data</a>
       <a href="#web-apps">Web Apps</a>
       <a href="#m365">Microsoft 365</a>
-      <a href="#downloads">Templates</a>
       <a href="#contact">Contact</a>
     </nav>
 
     <div class="sf-bottom">
       <span>© <span id="sfYear">2026</span> Courteny Madronero</span>
-      <span class="sf-avail"><span class="sf-live"></span>Available for projects</span>
+      <span class="sf-avail"><span class="sf-live"></span>Available for remote work</span>
     </div>
   </div>
 </footer>
@@ -1519,7 +1654,7 @@
   <button class="music-btn" id="musicBtn" type="button" aria-label="Play background music"><i class="fas fa-play"></i></button>
   <div class="music-info">
     <span class="music-title">Background music</span>
-    <span class="music-sub" id="musicSub">Placeholder · add music.mp3</span>
+    <span class="music-sub" id="musicSub"></span>
   </div>
   <div class="music-bars"><span></span><span></span><span></span><span></span></div>
   <audio id="bgAudio" loop preload="none" src="tonguetied.mp3"></audio>
@@ -1556,23 +1691,22 @@
 
   /* ---------- TOOLS MARQUEE ---------- */
   const TOOLS = [
-    { name: 'VS Code', img: 'https://img.icons8.com/color/48/visual-studio-code-2019.png' },
-    { name: 'GitHub', img: 'git.png' },
+    { name: 'Excel', img: 'https://img.icons8.com/color/48/microsoft-excel-2019.png' },
+    { name: 'Word', img: 'https://img.icons8.com/color/48/microsoft-word-2019.png' },
+    { name: 'PowerPoint', img: 'https://img.icons8.com/color/48/microsoft-powerpoint-2019.png' },
+    { name: 'Outlook', img: 'https://img.icons8.com/color/48/microsoft-outlook-2019.png' },
+    { name: 'Google Sheets', img: 'https://img.icons8.com/color/48/google-sheets.png' },
+    { name: 'VBA', img: 'https://img.icons8.com/color/48/visual-basic.png' },
+    { name: 'Claude', img: 'claude.jpg' },
+    { name: 'ChatGPT', img: 'chat.png' },
     { name: 'Cursor', img: 'cursor.jpg' },
     { name: 'Firebase', img: 'firebase.png' },
+    { name: 'GitHub', img: 'git.png' },
+    { name: 'Gemini', img: 'gemini.jpg' },
+    { name: 'Git', img: 'https://img.icons8.com/color/48/git.png' },
     { name: 'HTML5', img: 'https://img.icons8.com/color/48/html-5.png' },
     { name: 'CSS3', img: 'https://img.icons8.com/color/48/css3.png' },
-    { name: 'JavaScript', img: 'https://img.icons8.com/color/48/javascript.png' },
-    { name: 'Codex', img: 'codex.jpg' },
-    { name: 'ChatGPT', img: 'chat.png' },
-    { name: 'Deepseek', img: 'deepseek.jpg' },
-    { name: 'Claude', img: 'claude.jpg' },
-    { name: 'Gemini', img: 'gemini.jpg' },
-    { name: 'Grok', img: 'grok.png' },
-    { name: 'Excel', img: 'https://img.icons8.com/color/48/microsoft-excel-2019.png' },
-    { name: 'Google Sheets', img: 'https://img.icons8.com/color/48/google-sheets.png' },
-    { name: 'Git', img: 'https://img.icons8.com/color/48/git.png' },
-    { name: 'Node.js', img: 'https://img.icons8.com/color/48/nodejs.png' }
+    { name: 'JavaScript', img: 'https://img.icons8.com/color/48/javascript.png' }
   ];
   const half = Math.ceil(TOOLS.length / 2);
   const rowA = TOOLS.slice(0, half);
@@ -1595,7 +1729,7 @@
   fillTrack(document.getElementById('toolsTrackB'), rowB);
 
   /* ---------- FOOTER TAGLINE + YEAR ---------- */
-  const tags = ['Be systematic', 'Automate', 'Create'];
+  const tags = ['Be systematic', 'Organize', 'Automate'];
   let ti = 0;
   const ft = document.getElementById('footerTag');
   setInterval(() => {
@@ -2200,7 +2334,7 @@
 })();
 </script>
 
-<!-- FIREBASE + YOUTUBE FEED + SERVICE COMMENTS -->
+<!-- FIREBASE + YOUTUBE FEED + COMMENTS -->
 <script type="importmap">
 { "imports": {
   "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js",
@@ -2258,7 +2392,7 @@
     } catch { return 'Just now'; }
   }
 
-    /* ================= COMMENT COUNT (HERO) ================= */
+  /* ================= COMMENT COUNT (HERO) ================= */
   let legacyTotal = 0, serviceTotal = 0;
   const pushCommentTotal = () => setHeroStat('comments', legacyTotal + serviceTotal);
   onSnapshot(collection(db, "comments"), snap => {
