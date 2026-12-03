@@ -718,6 +718,22 @@
     .pos-intro-sub{font-family:var(--body);font-size:1rem;color:var(--muted);line-height:1.6;margin-top:.9rem;max-width:460px}
     @media(max-width:700px){.pos-intro-title{font-size:1.25rem}.pos-intro-sub{font-size:.92rem}}
 
+    /* COMMENT REPLIES */
+.reply-btn{background:none;border:none;color:var(--accent);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:.2rem 0;margin-top:.1rem}
+.reply-btn:hover{text-decoration:underline}
+.reply-list{margin:.6rem 0 0 .9rem;padding-left:.8rem;border-left:2px solid var(--border);display:flex;flex-direction:column;gap:.55rem}
+.reply-list:empty{display:none}
+.reply-item .comment-message{margin-bottom:0}
+.reply-form{display:none;flex-direction:column;gap:.5rem;margin-top:.6rem}
+.reply-form.open{display:flex}
+.reply-form input,.reply-form textarea{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:.55rem .75rem;color:var(--text);font-family:var(--body);font-size:.9rem;outline:none}
+.reply-form input:focus,.reply-form textarea:focus{border-color:var(--accent-2)}
+.reply-form textarea{min-height:70px;resize:vertical}
+.reply-actions{display:flex;gap:.5rem;justify-content:flex-end}
+.reply-actions button{border-radius:30px;padding:.4rem 1rem;font-size:.8rem;cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--text)}
+.reply-actions .reply-send{background:var(--accent);color:#160b04;border-color:var(--accent);font-weight:700}
+.reply-actions button:disabled{opacity:.6;cursor:not-allowed}
+
     /* COMMENTS (service lists) */
     .svc-comments-list{max-height:400px;overflow-y:auto;padding-right:.5rem}
   </style>
@@ -896,7 +912,10 @@
           <span><i class="fas fa-table"></i> Dashboards</span>
           <span><i class="fas fa-table"></i> VBA macros</span>
         </div>
-        <a class="cta-btn cta-line" href="https://www.youtube.com/@KurtCreates1994" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+        <div style="display:flex;flex-wrap:wrap;gap:.7rem;">
+          <a class="cta-btn cta-solid" href="excel-tutorials.html"><i class="fas fa-circle-play"></i> All tutorials</a>
+          <a class="cta-btn cta-line" href="https://www.youtube.com/@KurtCreates1994" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Watch on YouTube</a>
+        </div>
       </div>
 
       <div class="excel-coverflow-wrap reveal-x-right">
@@ -2422,7 +2441,89 @@
     pushCommentTotal();
   }, e => console.warn('Service comments count error:', e));
 
-  /* ================= SERVICE COMMENTS ================= */
+    /* ================= SERVICE COMMENTS + REPLIES ================= */
+  function notifyOwner(p) {
+    const body = new FormData();
+    body.append('_subject', `New reply on "${p.service}" comment`);
+    body.append('service', p.service);
+    body.append('replying_to', p.parentName);
+    body.append('original_comment', p.parentMessage);
+    body.append('reply_from', p.name);
+    body.append('reply_message', p.message);
+    fetch('https://formspree.io/f/mzdqvwqy', {
+      method: 'POST', body, headers: { 'Accept': 'application/json' }
+    }).catch(e => console.warn('Reply notification failed:', e));
+  }
+
+  function renderComment(listEl, service, id, data) {
+    const item = document.createElement('div');
+    item.className = 'comment-item';
+    item.innerHTML = `
+      <div class="comment-header"><strong class="comment-name">${esc(data.name || 'Anonymous')}</strong><span class="comment-date">${fmt(data.createdAt)}</span></div>
+      <p class="comment-message">${esc(data.message || '')}</p>
+      <button type="button" class="reply-btn"><i class="fas fa-reply"></i> Reply</button>
+      <div class="reply-list"></div>
+      <form class="reply-form">
+        <input class="rf-name" type="text" placeholder="Your name" required maxlength="80" />
+        <textarea class="rf-msg" placeholder="Write a reply..." required maxlength="1000"></textarea>
+        <div class="reply-actions">
+          <button type="button" class="reply-cancel">Cancel</button>
+          <button type="submit" class="reply-send">Send reply</button>
+        </div>
+      </form>`;
+    listEl.appendChild(item);
+
+    const replyBtn = item.querySelector('.reply-btn');
+    const replyForm = item.querySelector('.reply-form');
+    const replyList = item.querySelector('.reply-list');
+
+    replyBtn.addEventListener('click', () => {
+      replyForm.classList.toggle('open');
+      if (replyForm.classList.contains('open')) replyForm.querySelector('.rf-name').focus();
+    });
+    item.querySelector('.reply-cancel').addEventListener('click', () => replyForm.classList.remove('open'));
+
+    // Live replies for this comment
+    onSnapshot(query(collection(db, "service_comments", id, "replies"), orderBy("createdAt", "asc")), rs => {
+      replyList.innerHTML = '';
+      rs.forEach(r => {
+        const rd = r.data() || {};
+        const ri = document.createElement('div');
+        ri.className = 'reply-item';
+        ri.innerHTML = `
+          <div class="comment-header"><strong class="comment-name">${esc(rd.name || 'Anonymous')}</strong><span class="comment-date">${fmt(rd.createdAt)}</span></div>
+          <p class="comment-message">${esc(rd.message || '')}</p>`;
+        replyList.appendChild(ri);
+      });
+    }, err => console.warn('Replies error:', id, err));
+
+    // Submit a reply
+    replyForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = replyForm.querySelector('.rf-name').value.trim();
+      const message = replyForm.querySelector('.rf-msg').value.trim();
+      if (!name || !message) return;
+      const sendBtn = replyForm.querySelector('.reply-send');
+      sendBtn.disabled = true;
+      try {
+        await addDoc(collection(db, "service_comments", id, "replies"), {
+          name, message, createdAt: serverTimestamp()
+        });
+        notifyOwner({
+          service, name, message,
+          parentName: data.name || 'Anonymous',
+          parentMessage: data.message || ''
+        });
+        replyForm.reset();
+        replyForm.classList.remove('open');
+      } catch (err) {
+        console.error('Reply error:', err);
+        alert('Could not post your reply. Please try again.');
+      }
+      sendBtn.disabled = false;
+    });
+  }
+
   document.querySelectorAll('.svc-comments-list').forEach(listEl => {
     const service = listEl.dataset.svcComments;
     const q = query(collection(db, "service_comments"), where("service", "==", service), limit(50));
@@ -2432,17 +2533,10 @@
         return;
       }
       const items = snap.docs
-        .map(d => d.data() || {})
-        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+        .map(d => ({ id: d.id, data: d.data() || {} }))
+        .sort((a, b) => (b.data.createdAt?.toMillis?.() || 0) - (a.data.createdAt?.toMillis?.() || 0));
       listEl.innerHTML = '';
-      items.forEach(data => {
-        const item = document.createElement('div');
-        item.className = 'comment-item';
-        item.innerHTML = `
-          <div class="comment-header"><strong class="comment-name">${esc(data.name || 'Anonymous')}</strong><span class="comment-date">${fmt(data.createdAt)}</span></div>
-          <p class="comment-message">${esc(data.message || '')}</p>`;
-        listEl.appendChild(item);
-      });
+      items.forEach(({ id, data }) => renderComment(listEl, service, id, data));
     }, err => {
       console.warn('Service comments error:', service, err);
       listEl.innerHTML = '<p style="color:var(--muted-dim);text-align:center;padding:.8rem;font-size:.85rem;">Comments could not be loaded.</p>';
