@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090909" id="themeColorMeta" />
+  <meta name="description" content="Courteny Madronero: Advanced Excel specialist offering dashboards, automation, Power Query, VBA, free Excel templates, and remote virtual assistant support." />
+  <meta name="author" content="Courteny Madronero" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Courteny Madronero | Advanced Excel & Virtual Assistant" />
+  <meta property="og:description" content="Excel dashboards, automation, free templates, and remote admin support." />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Courteny Madronero","jobTitle":"Advanced Excel Specialist and Virtual Assistant","email":"madronerokurt04@gmail.com","sameAs":["https://www.youtube.com/@KurtCreates1994","https://www.linkedin.com/in/courteny-madronero-16556b363/"],"knowsAbout":["Microsoft Excel","Power Query","VBA","Dashboards","Data reporting","Virtual assistance"]}</script>
   <title>Courteny Madronero | Advanced Excel & Virtual Assistant</title>
 
   <script>
@@ -24,6 +32,7 @@
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     html{scroll-behavior:smooth}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     [id]{scroll-margin-top:90px}
     :root{
       --accent:#ff6a1a;--accent-2:#ff9b45;--accent-3:#ffd0a8;--accent-rgb:255,106,26;
@@ -128,6 +137,26 @@
     .editorial-script{font-family:var(--script);font-size:clamp(2.4rem,4vw,3.5rem);color:var(--accent);line-height:1;margin-bottom:-.4rem;transform:rotate(-6deg);display:inline-block}
     .editorial-name{font-family:var(--body);font-weight:800;font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.05;text-transform:uppercase;color:var(--text);margin-bottom:.7rem;letter-spacing:-.02em}
     .editorial-desc{font-weight:600;font-size:clamp(.9rem,1.1vw,.98rem);color:var(--text);line-height:1.4;max-width:300px}
+    .cvp{padding:4.5rem 0}
+    .cvp-card{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;justify-items:center;background:var(--panel);border:1px solid var(--border);border-radius:3px;padding:1.4rem}
+    .cvp-thumb{display:none}
+    .cvp-frame{position:relative;width:100%;max-width:820px;aspect-ratio:1/1.414;border-radius:3px;overflow:hidden;border:1px solid var(--border);background:#fff}
+    .cvp-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .cvp-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+    @media(max-width:700px){
+      .cvp{padding:3rem 0}
+      .cvp-card{padding:1rem}
+      .cvp-frame{display:none}
+      .cvp-thumb{display:block;width:100%;max-width:340px;border-radius:3px;overflow:hidden;border:1px solid var(--border);aspect-ratio:1/1.414;background:var(--panel)}
+      .cvp-thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+      .cvp-fallback{display:none}
+      .cvp-thumb.no-img img{display:none}
+      .cvp-thumb.no-img .cvp-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;height:100%;color:var(--accent)}
+      .cvp-fallback i{font-size:3rem}
+      .cvp-actions .cta-btn{flex:1 1 150px}
+    }
+    .hero-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;pointer-events:auto}
+    @media(max-width:700px){.hero-cta{justify-content:center}}
     .editorial-badges{font-family:var(--mono);font-size:clamp(.6rem,.8vw,.68rem);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:1.4rem;line-height:1.6}
     .editorial-right-box{background:rgba(255,255,255,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);padding:1.1rem 1.6rem;border-radius:16px;text-align:right;pointer-events:auto;box-shadow:0 10px 30px rgba(0,0,0,.3);min-width:0}
     html[data-theme="light"] .editorial-right-box{background:rgba(255,255,255,.75);border-color:var(--border)}
@@ -379,6 +408,11 @@
     .dl-icon{width:46px;height:46px;flex:none;border-radius:10px;background:rgba(var(--accent-rgb),.14);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
     .dl-card h3{font-size:1rem;font-weight:700;margin-bottom:.2rem}
     .dl-meta{font-family:var(--mono);font-size:.7rem;color:var(--muted-dim)}
+    .dl-preview{margin:-1.5rem -1.5rem 1.1rem;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--border);background:rgba(128,128,128,.06);border-radius:3px 3px 0 0}
+    .dl-preview img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+    .dl-card:hover .dl-preview img{transform:scale(1.04)}
+    .dl-solves{display:flex;gap:.5rem;align-items:flex-start;font-size:.84rem;color:var(--text);margin:-.4rem 0 1rem}
+    .dl-solves i{color:var(--accent);margin-top:.22rem;flex:none}
     .dl-desc{color:var(--muted);font-size:.88rem;margin-bottom:1rem;flex:1}
     .dl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem}
     .dl-tags span{font-family:var(--mono);font-size:.66rem;color:var(--muted);border:1px solid var(--border);padding:.22rem .6rem;border-radius:30px}
@@ -391,6 +425,7 @@
     /* SERVICES CAROUSEL */
     .so{position:relative;padding-bottom:1rem}
     .so-stage{position:relative;height:440px;perspective:1400px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none}
+    @media(max-width:700px){.so-stage{overflow:hidden}}
     .so-card{position:absolute;left:50%;top:50%;width:min(540px,84vw);height:390px;border-radius:18px;border:1px solid var(--border);background:var(--panel-2);padding:1.4rem 1.8rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;will-change:transform,filter,opacity;transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .6s ease,filter .6s ease,border-color .5s ease,box-shadow .5s ease}
     .so-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(var(--accent-rgb),.035) 0 1px,transparent 1px 48px)}
     .so-card.is-active{border-color:rgba(var(--accent-rgb),.6);box-shadow:0 40px 90px -30px rgba(var(--accent-rgb),.45);cursor:default}
@@ -497,7 +532,7 @@
     .tm-head{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.6rem}
     .tm-kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
     .tm-title{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1}
-    .tm-stage{position:relative;display:grid}
+    .tm-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
     .tm-slide{grid-area:1/1;opacity:0;filter:blur(14px);transform:translateY(18px) scale(.985);pointer-events:none;visibility:hidden;transition:opacity .9s cubic-bezier(.22,1,.36,1),filter .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
     .tm-slide.is-active{opacity:1;filter:blur(0);transform:none;pointer-events:auto;visibility:visible}
     .tm-person{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
@@ -668,18 +703,6 @@
     @media(prefers-reduced-motion:reduce){.sf-live{animation:none}}
 
     /* FLOATING UI */
-    .music{position:fixed;left:1.8rem;bottom:1.8rem;z-index:90;display:flex;align-items:center;gap:.8rem;padding:.4rem 1rem .4rem .4rem;border-radius:60px;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);box-shadow:0 12px 30px -14px rgba(0,0,0,.6)}
-    .music-btn{width:38px;height:38px;flex:none;border-radius:50%;border:none;background:var(--accent);color:#160b04;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;transition:transform .25s}
-    .music-btn:hover{transform:scale(1.08)}
-    .music-info{display:flex;flex-direction:column;line-height:1.25}
-    .music-title{font-family:var(--mono);font-size:.68rem;color:var(--text);letter-spacing:.08em;text-transform:uppercase}
-    .music-sub{font-family:var(--mono);font-size:.6rem;color:var(--muted-dim);letter-spacing:.03em}
-    .music-bars{display:flex;align-items:flex-end;gap:2px;height:14px}
-    .music-bars span{width:2px;height:3px;background:var(--accent);border-radius:2px}
-    .music.playing .music-bars span{animation:eq .9s ease-in-out infinite}
-    .music.playing .music-bars span:nth-child(2){animation-delay:.15s}
-    .music.playing .music-bars span:nth-child(3){animation-delay:.3s}
-    .music.playing .music-bars span:nth-child(4){animation-delay:.45s}
     @keyframes eq{0%,100%{height:3px}50%{height:14px}}
     .scroll-nav{position:fixed;right:6.4rem;bottom:1.8rem;z-index:90;display:flex;flex-direction:column;gap:.45rem}
     .scroll-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:.2s}
@@ -687,8 +710,6 @@
     .wa-float{position:fixed;bottom:1.8rem;right:1.8rem;z-index:90;width:56px;height:56px;border-radius:3px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#160b04;font-size:1.5rem;box-shadow:0 12px 30px -8px rgba(255,106,26,.6);animation:pulse 2.6s ease-in-out infinite}
     @keyframes pulse{50%{box-shadow:0 12px 40px -4px rgba(255,106,26,.85)}}
     @media(max-width:700px){
-      .music{left:.7rem;bottom:.7rem;padding:.3rem .8rem .3rem .3rem}
-      .music-sub{display:none}
       .scroll-nav{right:4.9rem;bottom:.7rem}
       .scroll-nav button{width:36px;height:36px}
       .wa-float{bottom:.7rem;right:.7rem;width:50px;height:50px;font-size:1.3rem}
@@ -757,7 +778,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="theme-toggle" type="button" aria-label="Toggle dark and light mode" title="Toggle light / dark mode"><i class="fas fa-sun"></i></button>
-      <a href="#pos-comments" class="nav-cta"><i class="fas fa-arrow-right"></i> Comments</a>
+      <a href="#contact" class="nav-cta"><i class="fas fa-envelope"></i> Hire me</a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu"><i class="fas fa-bars"></i></button>
     </div>
   </div>
@@ -767,15 +788,17 @@
     <a href="#data">Data &amp; Reporting</a>
     <a href="#web-apps">Web Applications</a>
     <a href="#m365">Microsoft 365 &amp; Support</a>
-    <a href="#contact">Contact</a>
+    <a href="#pos-comments">Comments</a>
+    <a href="#cv">My CV</a>
+    <a href="#contact">Hire me &amp; Contact</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <header class="hero-editorial" id="top">
-  <h1 class="hero-editorial-text">PORTFOLIO</h1>
+  <h1 class="hero-editorial-text"><span aria-hidden="true">PORTFOLIO</span><span class="sr-only">Courteny Madronero, Advanced Excel and Virtual Assistant Portfolio</span></h1>
   <div class="hero-editorial-image">
-    <img id="heroPhoto" src="new hero.png" alt="Courteny Madronero" />
+    <img id="heroPhoto" src="new hero.png" alt="Courteny Madronero" fetchpriority="high" decoding="async" />
   </div>
   <div class="hero-editorial-overlay reveal">
     <div class="top-row">
@@ -792,6 +815,10 @@
         <h2 class="editorial-name">Courteny<br>Madronero</h2>
         <p class="editorial-desc">Advanced Excel | Virtual Assistant | Administrative Support</p>
         <div class="editorial-badges">OPEN FOR<br>REMOTE ROLES</div>
+        <div class="hero-cta">
+          <a class="cta-btn cta-solid" href="#contact"><i class="fas fa-envelope"></i> Hire me</a>
+          <a class="cta-btn cta-line" href="My CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+        </div>
       </div>
       <div class="editorial-right-box">
         <span>Remote</span>
@@ -977,6 +1004,7 @@
     <h3 class="sub-head reveal-x-left" id="downloads"><i class="fas fa-file-excel"></i> Free Excel Templates</h3>
     <div class="downloads-grid">
       <article class="dl-card reveal-x-left" data-file="inventory-system">
+        <div class="dl-preview"><img src="templates/dynamic-search.png" alt="Preview of the dynamic search template" loading="lazy" decoding="async" onerror="this.parentNode.remove()" /></div>
         <div class="dl-head">
           <div class="dl-icon"><i class="fas fa-file-excel"></i></div>
           <div>
@@ -985,6 +1013,7 @@
           </div>
         </div>
         <p class="dl-desc">Make your data searchable with dynamic filtering.</p>
+        <p class="dl-solves"><i class="fas fa-bullseye"></i><span>Find any record instantly by typing a name, ID, or category into one search box.</span></p>
         <div class="dl-tags"><span>Excel Template</span><span>Dynamic Search</span><span>.xlsx</span></div>
         <div class="dl-bottom">
           <a class="dl-btn" href="Dynamic Search.xlsx" download="Dynamic Search.xlsx"><i class="fas fa-download"></i> Download</a>
@@ -993,8 +1022,10 @@
       </article>
 
       <article class="dl-card reveal-x-left" data-file="inventory-dashboard" style="transition-delay:.08s">
+        <div class="dl-preview"><img src="templates/inventory-management.png" alt="Preview of the automated inventory management template" loading="lazy" decoding="async" onerror="this.parentNode.remove()" /></div>
         <div class="dl-head"><div class="dl-icon"><i class="fas fa-file-excel"></i></div><div><h3>Automated Inventory Management</h3><span class="dl-meta">XLSX · 512 KB</span></div></div>
         <p class="dl-desc">Real-time and accurate inventory tracking with automated updates.</p>
+        <p class="dl-solves"><i class="fas fa-bullseye"></i><span>Track stock in real time, with automatic updates and summary reports.</span></p>
         <div class="dl-tags"><span>Real-time tracking</span><span>Reporting</span><span>Pivots</span></div>
         <div class="dl-bottom">
           <a class="dl-btn" href="InventoryManagementApplication.xlsm" download="InventoryManagementApplication.xlsm"><i class="fas fa-download"></i> Download</a>
@@ -1003,8 +1034,10 @@
       </article>
 
       <article class="dl-card reveal-x-left" data-file="data-entry-template" style="transition-delay:.16s">
+        <div class="dl-preview"><img src="templates/basic-formulas.png" alt="Preview of the basic formulas template" loading="lazy" decoding="async" onerror="this.parentNode.remove()" /></div>
         <div class="dl-head"><div class="dl-icon"><i class="fas fa-file-excel"></i></div><div><h3>Basic Formulas</h3><span class="dl-meta">XLSX · 96 KB</span></div></div>
         <p class="dl-desc">Learn and practice Basic Excel formulas in Excel</p>
+        <p class="dl-solves"><i class="fas fa-bullseye"></i><span>Practise everyday Excel formulas step by step, then apply them to your own data.</span></p>
         <div class="dl-tags"><span>Formulas</span><span>Excel</span></div>
         <div class="dl-bottom">
           <a class="dl-btn" href="Basic Formulas.xlsx" download="Basic Formulas.xlsx"><i class="fas fa-download"></i> Download</a>
@@ -1196,7 +1229,7 @@
     <div class="reveal-x-left" style="transition-delay:.16s">
       <div class="portrait-stage--lg">
         <div class="portrait-bg-text">STOCK</div>
-        <img src="pos.png" class="portrait-img is-color" alt="Inventory system" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600&h=800'; this.style.filter='grayscale(100%) contrast(1.1)';" />
+        <img src="pos.png" class="portrait-img is-color" alt="Inventory system" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600&h=800'; this.style.filter='grayscale(100%) contrast(1.1)';" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>
@@ -1303,11 +1336,11 @@
           <div class="gal-track">
             <figure class="gal-slide" data-title="Login" data-desc="Secure and intuitive login experience to keep your store data safe.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/login.png" alt="Login screen" onerror="this.remove()" />
+              <img src="screenshots/login.png" alt="Login screen" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Terms &amp; Conditions" data-desc="Clear user agreement flow ensuring compliance before entering the app.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/terms.png" alt="Terms and conditions" onerror="this.remove()" />
+              <img src="screenshots/terms.png" alt="Terms and conditions" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Navigation" data-desc="Easy-to-use side drawer for quick access to all POS and inventory features.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
@@ -1315,31 +1348,31 @@
             </figure>
             <figure class="gal-slide" data-title="Dashboard" data-desc="Real-time sales and inventory overview at a glance, keeping you updated.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/dash.png" alt="Dashboard" onerror="this.remove()" />
+              <img src="screenshots/dash.png" alt="Dashboard" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Add Item" data-desc="Quickly add new products with barcode scanning and custom categories.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/additem.png" alt="Add item" onerror="this.remove()" />
+              <img src="screenshots/additem.png" alt="Add item" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Point of Sale" data-desc="Streamlined checkout interface designed for fast and error-free transactions.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/pos.png" alt="Point of sale" onerror="this.remove()" />
+              <img src="screenshots/pos.png" alt="Point of sale" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Barcode Scanner" data-desc="Generate and scan barcodes instantly to speed up your checkout process.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/barcode.png" alt="Barcode" onerror="this.remove()" />
+              <img src="screenshots/barcode.png" alt="Barcode" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Item Details" data-desc="Detailed view of product stock, price history, and real-time availability.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/itemdetails.png" alt="Item details" onerror="this.remove()" />
+              <img src="screenshots/itemdetails.png" alt="Item details" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Stock Alerts" data-desc="Stay informed with automated low-stock and expiry notifications.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/alerts.png" alt="Stock alerts" onerror="this.remove()" />
+              <img src="screenshots/alerts.png" alt="Stock alerts" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Expense Tracking" data-desc="Track monthly expenses and manage your store's cash flow efficiently.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/expenses.png" alt="Expenses" onerror="this.remove()" />
+              <img src="screenshots/expenses.png" alt="Expenses" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
           </div>
         </div>
@@ -1440,7 +1473,7 @@
     <div class="reveal-x-left" style="transition-delay:.16s">
       <div class="portrait-stage--lg">
         <div class="portrait-bg-text">LOGIN</div>
-        <img src="ai4.png" class="portrait-img is-color" alt="Employee login and attendance system" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600&h=800'; this.style.filter='grayscale(100%) contrast(1.1)';" />
+        <img src="ai4.png" class="portrait-img is-color" alt="Employee login and attendance system" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600&h=800'; this.style.filter='grayscale(100%) contrast(1.1)';" loading="lazy" decoding="async" />
         <div class="portrait-label pl-top-right">Secure<br>Access</div>
         <div class="portrait-label pl-top-left">Role<br>Management</div>
         <div class="portrait-label pl-mid-left">Employee<br>Records</div>
@@ -1458,19 +1491,19 @@
           <div class="gal-track">
             <figure class="gal-slide" data-title="Secure Login" data-desc="Secure employee authentication with role-based access control.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/employee2.png" alt="Login screen" onerror="this.remove()" />
+              <img src="screenshots/employee2.png" alt="Login screen" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Admin Dashboard" data-desc="Clean and informative dashboard to manage daily tasks and approvals.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/employee1.png" alt="Dashboard" onerror="this.remove()" />
+              <img src="screenshots/employee1.png" alt="Dashboard" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Employee Records" data-desc="Manage employee profiles, roles, and access levels in one place.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/employee3.png" alt="Employee records" onerror="this.remove()" />
+              <img src="screenshots/employee3.png" alt="Employee records" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
             <figure class="gal-slide" data-title="Mobile Layout" data-desc="Fully responsive design that works seamlessly on any device.">
               <div class="gal-ph"><i class="far fa-image"></i><span>Screenshot</span></div>
-              <img src="screenshots/employee5.png" alt="Mobile layout" onerror="this.remove()" />
+              <img src="screenshots/employee5.png" alt="Mobile layout" onerror="this.remove()" loading="lazy" decoding="async" />
             </figure>
           </div>
         </div>
@@ -1565,7 +1598,7 @@
       <div class="reveal-x-left" style="transition-delay:.16s">
         <div class="portrait-stage--lg">
           <div class="portrait-bg-text">M365</div>
-          <img src="new1.png" class="portrait-img is-color" alt="Microsoft 365 installation" onerror="this.remove()" />
+          <img src="new1.png" class="portrait-img is-color" alt="Microsoft 365 installation" onerror="this.remove()" loading="lazy" decoding="async" />
           <div class="portrait-label pl-top-right">Remote<br>Setup</div>
           <div class="portrait-label pl-top-left">Budget Friendly</div>
         </div>
@@ -1589,7 +1622,7 @@
         </div>
         <div class="fc-img-wrap" data-parallax="0.04">
           <img src="new3.png" class="fc-img" alt="Courteny pointing to build together"
-               onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800&h=800';" />
+               onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800&h=800';" loading="lazy" decoding="async" />
         </div>
       </div>
 
@@ -1610,6 +1643,28 @@
 </section>
 
 <!-- CONTACT -->
+<section class="cvp bleed" id="cv" aria-labelledby="cvTitle">
+  <div class="wrap">
+    <div class="reveal-x-left" style="margin-bottom:2.2rem;">
+      <span class="sec-num"><b>CV</b> / Resume</span>
+      <h2 id="cvTitle">My <span class="hl-amber">CV.</span></h2>
+    </div>
+    <div class="cvp-card reveal">
+      <a class="cvp-thumb" href="My CV.pdf" target="_blank" rel="noopener" aria-label="Open my CV in a new tab">
+        <img src="cv-preview.png" alt="First page of Courteny Madronero's CV" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-img')" />
+        <span class="cvp-fallback"><i class="fas fa-file-pdf"></i><b>View my CV</b></span>
+      </a>
+      <div class="cvp-frame">
+        <iframe src="My CV.pdf#view=FitH&amp;toolbar=0" title="Preview of Courteny Madronero's CV" loading="lazy"></iframe>
+      </div>
+      <div class="cvp-actions">
+        <a class="cta-btn cta-solid" href="My CV.pdf" download><i class="fas fa-file-arrow-down"></i> Download CV</a>
+        <a class="cta-btn cta-line" href="My CV.pdf" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Open full CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="svc bleed" id="contact">
   <div class="wrap">
     <div class="svc-top" style="margin-bottom:2.2rem">
@@ -1684,17 +1739,6 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/966569226173" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-
-<!-- BACKGROUND MUSIC -->
-<div class="music" id="music">
-  <button class="music-btn" id="musicBtn" type="button" aria-label="Play background music"><i class="fas fa-play"></i></button>
-  <div class="music-info">
-    <span class="music-title">Background music</span>
-    <span class="music-sub" id="musicSub"></span>
-  </div>
-  <div class="music-bars"><span></span><span></span><span></span><span></span></div>
-  <audio id="bgAudio" loop preload="none" src="tonguetied.mp3"></audio>
-</div>
 
 <!-- UP / DOWN NAV -->
 <div class="scroll-nav">
@@ -1949,7 +1993,7 @@
   lb.innerHTML = `
     <button class="tm-lb-btn tm-lb-close" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
     <button class="tm-lb-btn tm-lb-prev" type="button" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-    <img class="tm-lb-img" alt="" />
+    <img class="tm-lb-img" alt="" loading="lazy" decoding="async" />
     <button class="tm-lb-btn tm-lb-next" type="button" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
     <span class="tm-lb-cap"></span>`;
   document.body.appendChild(lb);
@@ -2156,41 +2200,6 @@
     } catch (err) { msg.textContent = 'Network error.'; msg.className = 'form-msg err'; }
     msg.style.display = 'block';
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send message';
-  });
-
-  /* ---------- BACKGROUND MUSIC ---------- */
-  const bgAudio = document.getElementById('bgAudio');
-  const musicEl = document.getElementById('music');
-  const musicBtn = document.getElementById('musicBtn');
-  const musicSub = document.getElementById('musicSub');
-  let musicOn = false;
-  function setMusic(on) {
-    musicOn = on;
-    musicEl.classList.toggle('playing', on);
-    musicBtn.innerHTML = on ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
-    musicBtn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
-  }
-  let userPaused = false;
-  function startMusic() {
-    if (musicOn || userPaused) return Promise.resolve(true);
-    return bgAudio.play().then(() => { setMusic(true); return true; }).catch(err => {
-      if (err && err.name === 'NotAllowedError') return false;
-      musicSub.textContent = 'No track yet: add music.mp3';
-      return true;
-    });
-  }
-  const unlockEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
-  function removeUnlock() { unlockEvents.forEach(ev => window.removeEventListener(ev, unlockMusic)); }
-  function unlockMusic(e) {
-    if (e && e.target && e.target.closest && e.target.closest('#music')) return;
-    startMusic().then(ok => { if (ok) removeUnlock(); });
-  }
-  unlockEvents.forEach(ev => window.addEventListener(ev, unlockMusic, { passive: true }));
-  startMusic().then(ok => { if (ok) removeUnlock(); });
-  musicBtn.addEventListener('click', () => {
-    if (musicOn) { userPaused = true; bgAudio.pause(); setMusic(false); return; }
-    userPaused = false;
-    startMusic();
   });
 
   /* ---------- UP / DOWN NAV ---------- */
