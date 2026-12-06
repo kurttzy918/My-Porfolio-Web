@@ -739,6 +739,23 @@
     .pos-intro-sub{font-family:var(--body);font-size:1rem;color:var(--muted);line-height:1.6;margin-top:.9rem;max-width:460px}
     @media(max-width:700px){.pos-intro-title{font-size:1.25rem}.pos-intro-sub{font-size:.92rem}}
 
+.dl-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.dl-demo-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.2rem;border-radius:3px;border:1.5px solid var(--text);color:var(--text);background:none;font-weight:700;font-size:.85rem;cursor:pointer;transition:.25s;font-family:var(--body)}
+.dl-demo-btn:hover{background:var(--text);color:var(--bg)}
+.xl-modal{position:fixed;inset:0;z-index:520;background:var(--overlay);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.2rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.xl-modal.open{opacity:1;pointer-events:auto}
+.xl-panel{width:min(1100px,100%);height:min(86vh,800px);background:var(--panel-2);border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+.xl-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--border)}
+.xl-title{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.2rem;min-width:0}
+.xl-title small{display:block;font-family:var(--mono);font-size:.62rem;color:var(--muted-dim);letter-spacing:.1em;margin-top:.15rem;overflow-wrap:anywhere}
+.xl-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;flex:none}
+.xl-close:hover{border-color:var(--accent);color:var(--accent)}
+.xl-body{flex:1;min-height:0;position:relative;background:#fff}
+.xl-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.xl-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:2rem;text-align:center;color:var(--muted);background:var(--panel-2)}
+.xl-msg i{font-size:2rem;color:var(--accent)}
+.xl-foot{padding:.7rem 1rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:.68rem;color:var(--muted-dim);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
     /* COMMENT REPLIES */
 .reply-btn{background:none;border:none;color:var(--accent);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:.2rem 0;margin-top:.1rem}
 .reply-btn:hover{text-decoration:underline}
@@ -1016,7 +1033,7 @@
         <p class="dl-solves"><i class="fas fa-bullseye"></i><span>Find any record instantly by typing a name, ID, or category into one search box.</span></p>
         <div class="dl-tags"><span>Excel Template</span><span>Dynamic Search</span><span>.xlsx</span></div>
         <div class="dl-bottom">
-          <a class="dl-btn" href="Dynamic Search.xlsx" download="Dynamic Search.xlsx"><i class="fas fa-download"></i> Download</a>
+          <div class="dl-actions"><button type="button" class="dl-demo-btn" data-xl-src="Dynamic Search.xlsx" data-xl-title="Dynamic Search"><i class="fas fa-eye"></i> Try demo</button><a class="dl-btn" href="Dynamic Search.xlsx" download="Dynamic Search.xlsx"><i class="fas fa-download"></i> Download</a></div>
           <span class="dl-count"><i class="fas fa-download"></i><b class="dl-count-num" data-file="inventory-system">0</b> downloads</span>
         </div>
       </article>
@@ -1028,7 +1045,7 @@
         <p class="dl-solves"><i class="fas fa-bullseye"></i><span>Track stock in real time, with automatic updates and summary reports.</span></p>
         <div class="dl-tags"><span>Real-time tracking</span><span>Reporting</span><span>Pivots</span></div>
         <div class="dl-bottom">
-          <a class="dl-btn" href="InventoryManagementApplication.xlsm" download="InventoryManagementApplication.xlsm"><i class="fas fa-download"></i> Download</a>
+          <div class="dl-actions"><button type="button" class="dl-demo-btn" data-xl-src="InventoryManagementApplication.xlsm" data-xl-title="Automated Inventory Management"><i class="fas fa-eye"></i> Try demo</button><a class="dl-btn" href="InventoryManagementApplication.xlsm" download="InventoryManagementApplication.xlsm"><i class="fas fa-download"></i> Download</a></div>
           <span class="dl-count"><i class="fas fa-download"></i><b class="dl-count-num" data-file="inventory-dashboard">0</b> downloads</span>
         </div>
       </article>
@@ -1040,7 +1057,7 @@
         <p class="dl-solves"><i class="fas fa-bullseye"></i><span>Practise everyday Excel formulas step by step, then apply them to your own data.</span></p>
         <div class="dl-tags"><span>Formulas</span><span>Excel</span></div>
         <div class="dl-bottom">
-          <a class="dl-btn" href="Basic Formulas.xlsx" download="Basic Formulas.xlsx"><i class="fas fa-download"></i> Download</a>
+          <div class="dl-actions"><button type="button" class="dl-demo-btn" data-xl-src="Basic Formulas.xlsx" data-xl-title="Basic Formulas"><i class="fas fa-eye"></i> Try demo</button><a class="dl-btn" href="Basic Formulas.xlsx" download="Basic Formulas.xlsx"><i class="fas fa-download"></i> Download</a></div>
           <span class="dl-count"><i class="fas fa-download"></i><b class="dl-count-num" data-file="data-entry-template">0</b> downloads</span>
         </div>
       </article>
@@ -1738,6 +1755,17 @@
   </div>
 </footer>
 
+<div class="xl-modal" id="xlModal" role="dialog" aria-modal="true" aria-labelledby="xlTitle">
+  <div class="xl-panel">
+    <div class="xl-head">
+      <div class="xl-title"><span id="xlTitle"></span><small class="xl-file"></small></div>
+      <button type="button" class="xl-close" aria-label="Close preview"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="xl-body"></div>
+    <div class="xl-foot"><span>Preview: scroll and switch sheets. Download the file to edit formulas.</span><span>Excel viewer</span></div>
+  </div>
+</div>
+
 <a class="wa-float" href="https://wa.me/966569226173" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
 <!-- UP / DOWN NAV -->
@@ -2201,6 +2229,49 @@
     msg.style.display = 'block';
     btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send message';
   });
+
+    /* ---------- EXCEL DEMO PREVIEW ---------- */
+  (function () {
+    const modal = document.getElementById('xlModal');
+    if (!modal) return;
+    const body = modal.querySelector('.xl-body');
+    const titleEl = document.getElementById('xlTitle');
+    const fileEl = modal.querySelector('.xl-file');
+    let lastFocus = null;
+    const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1', '0.0.0.0', ''].includes(location.hostname);
+
+    function open(src, title) {
+      lastFocus = document.activeElement;
+      titleEl.textContent = title;
+      fileEl.textContent = src;
+      body.innerHTML = '';
+      if (isLocal) {
+        body.innerHTML = '<div class="xl-msg"><i class="fas fa-plug"></i><p>The workbook preview needs the site to be online. Open the published page to try it.</p></div>';
+      } else {
+        const abs = new URL(src, location.href).href;
+        const f = document.createElement('iframe');
+        f.title = title + ' workbook preview';
+        f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(abs);
+        body.appendChild(f);
+      }
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      modal.querySelector('.xl-close').focus();
+    }
+    function close() {
+      modal.classList.remove('open');
+      body.innerHTML = '';
+      document.body.style.overflow = '';
+      lastFocus?.focus?.();
+    }
+    document.querySelectorAll('.dl-demo-btn').forEach(b =>
+      b.addEventListener('click', () => open(b.dataset.xlSrc, b.dataset.xlTitle)));
+    modal.querySelector('.xl-close').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+  })();
 
   /* ---------- UP / DOWN NAV ---------- */
   function sectionTops() {
