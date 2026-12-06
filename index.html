@@ -756,7 +756,13 @@
 .xl-msg i{font-size:2rem;color:var(--accent)}
 .xl-foot{padding:.7rem 1rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:.68rem;color:var(--muted-dim);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
-    /* COMMENT REPLIES */
+.cvp-frame{position:relative}
+.cvp-frame iframe{filter:blur(14px);transition:filter .5s ease}
+.cvp-frame::after{content:"Hover to reveal";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.3);z-index:2;pointer-events:none;transition:opacity .4s ease}
+.cvp-frame:hover iframe{filter:none}
+.cvp-frame:hover::after{opacity:0}
+
+/* COMMENT REPLIES */
 .reply-btn{background:none;border:none;color:var(--accent);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:.2rem 0;margin-top:.1rem}
 .reply-btn:hover{text-decoration:underline}
 .reply-list{margin:.6rem 0 0 .9rem;padding-left:.8rem;border-left:2px solid var(--border);display:flex;flex-direction:column;gap:.55rem}
