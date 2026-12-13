@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Web apps by Courteny Madronero: a mobile POS system, an employee login and attendance system, a clothing store sample, and website inquiries." />
+  <meta name="author" content="Courteny Madronero" />
+  <meta name="theme-color" content="#080808" />
+  <title>Web Apps | Courteny Madronero</title>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Nav fallback so the mobile menu works even if site.js or styles.css fails */
+    .nav-mobile{display:none}
+    .nav-mobile.is-open{display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1.25rem 1rem;background:#0b0b0b;border-top:1px solid rgba(255,255,255,.08)}
+    .nav-mobile.is-open a{padding:.6rem .2rem;color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06)}
+
+    /* Compact desktop layout for this page */
+    .wa-page .section{padding-top:0;padding-bottom:0}
+    .wa-page .wrap{max-width:1180px}
+    .wa-page .app{padding:2.6rem 0}
+    .wa-page .app-head{margin-bottom:1.4rem}
+    .wa-page .card{padding:1.25rem}
+
+    /* Desktop-scaled preview: the site renders at 1280px wide and is scaled to fit the box */
+    .scale-frame{position:relative;width:100%;height:440px;overflow:hidden;background:#0c0c0d;border-radius:0 0 14px 14px}
+    .scale-frame iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;display:block}
+    .demo .scale-frame{height:460px}
+
+    /* Clothing store showcase (self-contained) */
+    .clo{--c-bg:#0c0c0d;--c-card:#161618;--c-line:rgba(255,255,255,.08);--c-txt:#f4f2ee;--c-mute:#9b9a97;--c-acc:#e8d9c0;color:var(--c-txt)}
+    :root[data-theme="light"] .clo{--c-bg:#f5f3ef;--c-card:#ffffff;--c-line:rgba(0,0,0,.08);--c-txt:#141414;--c-mute:#6b6a67;--c-acc:#2a2a2a}
+    .clo-hero{display:grid;grid-template-columns:1fr 1.15fr;gap:1.8rem;align-items:center;padding:1.8rem;border-radius:24px;background:var(--c-card);border:1px solid var(--c-line)}
+    .clo-hero h3{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(2.2rem,4vw,3.4rem);line-height:.92;text-transform:uppercase;margin:.7rem 0 .8rem}
+    .clo-hero h3 em{font-style:normal;color:var(--c-acc)}
+    .clo-hero p{color:var(--c-mute);font-size:.98rem;line-height:1.55;max-width:44ch}
+    .clo-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--c-line);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c-mute)}
+    .clo-cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+    .clo-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;border-radius:12px;font-weight:700;text-decoration:none;font-size:.9rem}
+    .clo-btn-main{background:var(--c-txt);color:var(--c-bg)}
+    .clo-btn-ghost{border:1px solid var(--c-line);color:var(--c-txt)}
+    .clo-preview{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--c-line);background:var(--c-bg)}
+    .clo-bar{display:flex;align-items:center;gap:.4rem;padding:.55rem .75rem;background:var(--c-card);border-bottom:1px solid var(--c-line);font-size:.75rem;color:var(--c-mute)}
+    .clo-bar i{width:9px;height:9px;border-radius:50%;display:inline-block}
+    .clo-bar span{margin-left:.5rem;font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .clo-open{position:absolute;right:.6rem;top:.45rem;z-index:2;padding:.3rem .7rem;border-radius:8px;background:var(--c-txt);color:var(--c-bg);font-size:.75rem;font-weight:700;text-decoration:none}
+    .clo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.8rem}
+    .clo-tile{padding:1.1rem;border-radius:18px;background:var(--c-card);border:1px solid var(--c-line);text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease;display:block}
+    .clo-tile:hover{transform:translateY(-3px);border-color:var(--c-acc)}
+    .clo-tile i{color:var(--c-acc)}
+    .clo-tile h4{font-family:'Big Shoulders Display',sans-serif;font-size:1.25rem;text-transform:uppercase;margin:.5rem 0 .25rem}
+    .clo-tile p{color:var(--c-mute);font-size:.85rem;line-height:1.45}
+
+    /* Inquiry */
+    .inq-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:1.4rem;align-items:start}
+    .inq-steps{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+    .inq-steps li{display:flex;gap:.7rem;align-items:flex-start;font-size:.92rem}
+    .inq-steps b{min-width:1.7rem;height:1.7rem;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent-soft,rgba(255,255,255,.08));font-size:.78rem}
+    .inq-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .inq-form .field{margin-bottom:.6rem}
+    .inq-form select{width:100%}
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+    .chips label{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;font-size:.8rem;cursor:pointer;user-select:none}
+    .chips input{accent-color:#e8d9c0}
+    .inq-note{font-size:.8rem;opacity:.7;margin-top:.5rem}
+
+    @media (max-width:900px){
+      .clo-hero,.inq-wrap{grid-template-columns:1fr}
+      .clo-grid{grid-template-columns:1fr}
+      .inq-form .form-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body class="wa-page">
+<div class="progress"></div>
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="nav.png" alt="CM logo" />CM<span class="m">.</span></a>
+    <ul class="nav-links"><li><a href="excel.html">Excel</a></li><li><a href="webapps.html" class="active">Web Apps</a></li><li><a href="windows-install.html">Windows Install</a></li><li><a href="index.html">Home</a></li></ul>
+    <div class="nav-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"><i class="fas fa-sun"></i></button>
+      <a href="#inquire" class="btn btn-solid nav-desktop-cta"><i class="fas fa-envelope"></i> Inquire</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="nav-mobile"><a href="excel.html">Excel</a><a href="webapps.html">Web Apps</a><a href="windows-install.html">Windows Install</a><a href="index.html">Home</a><a href="#inquire">Inquire</a></div>
+</nav>
+
+<header class="page-hero" style="padding-bottom:1.2rem">
+  <div class="wrap">
+    <span class="eyebrow"><i class="fas fa-code"></i> Web Development</span>
+    <h1 class="display">Web <span>apps.</span></h1>
+    <p class="lede">Practical business applications built with AI-assisted coding tools, each with a live demo you can try.</p>
+    <div class="jump">
+      <a href="#clothing" class="btn btn-ghost"><i class="fas fa-shirt"></i> Clothing store</a>
+      <a href="#pos" class="btn btn-ghost"><i class="fas fa-cash-register"></i> POS app</a>
+      <a href="#login" class="btn btn-ghost"><i class="fas fa-user-lock"></i> Employee login</a>
+      <a href="#inquire" class="btn btn-solid"><i class="fas fa-paper-plane"></i> Request a website</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- CLOTHING STORE SAMPLE -->
+<section class="app clo" id="clothing">
+  <div class="wrap">
+    <div class="app-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fas fa-shirt"></i> Project 01 · Web store sample</span>
+        <h3 class="display" style="margin-top:.8rem">Kim &amp; Kurt <span>clothing</span></h3>
+        <p class="lede" style="margin-top:.6rem">A modern online clothing shop sample with a clean, editorial layout.</p>
+      </div>
+    </div>
+
+    <div class="clo-hero reveal">
+      <div>
+        <span class="clo-pill"><i class="fas fa-bag-shopping"></i> Sample storefront</span>
+        <h3>Wear it.<br><em>Own it.</em></h3>
+        <p>Product-first browsing, bold type and generous spacing, styled like a fashion editorial on desktop and phone.</p>
+        <div class="clo-cta">
+          <a class="clo-btn clo-btn-main" href="https://my-clothing-website-silk.vercel.app/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> Open the store</a>
+          <a class="clo-btn clo-btn-ghost" href="#inquire"><i class="fas fa-paper-plane"></i> Build one like this</a>
+        </div>
+      </div>
+      <div class="clo-preview">
+        <div class="clo-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>my-clothing-website-silk.vercel.app</span></div>
+        <a class="clo-open" href="https://my-clothing-website-silk.vercel.app/" target="_blank" rel="noopener">Open site <i class="fas fa-arrow-up-right-from-square"></i></a>
+        <div class="scale-frame" data-w="1280" data-h="800"><iframe src="https://my-clothing-website-silk.vercel.app/" title="Kim &amp; Kurt Clothing live preview" loading="lazy" allow="clipboard-write"></iframe></div>
+      </div>
+    </div>
+
+    <div class="clo-grid reveal">
+      <a class="clo-tile" href="https://my-clothing-website-silk.vercel.app/" target="_blank" rel="noopener"><i class="fas fa-layer-group"></i><h4>Collections</h4><p>Products grouped by style so shoppers can browse quickly.</p></a>
+      <a class="clo-tile" href="https://my-clothing-website-silk.vercel.app/" target="_blank" rel="noopener"><i class="fas fa-mobile-screen"></i><h4>Responsive</h4><p>Adapts cleanly from phones to large desktop screens.</p></a>
+      <a class="clo-tile" href="https://my-clothing-website-silk.vercel.app/" target="_blank" rel="noopener"><i class="fas fa-palette"></i><h4>Modern design</h4><p>Large type, soft cards and restrained colour.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- POS APP -->
+<section class="app" id="pos" style="border-top:1px solid rgba(255,255,255,.06)">
+  <div class="wrap">
+    <div class="app-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fas fa-cash-register"></i> Project 02 · Web app</span>
+        <h3 class="display" style="margin-top:.8rem">Mobile <span>POS</span> app</h3>
+        <p class="lede" style="margin-top:.6rem">Sales and inventory for retail, wholesale and sari-sari stores, with stock monitoring, barcode scanning and GCash / Maya support.</p>
+        <span class="stat-pill" style="margin-top:.8rem"><i class="fas fa-store"></i> Retail · Wholesale · Sari-sari</span>
+      </div>
+      <div class="shot-frame"><img src="pos.png" alt="Mobile POS application screen" loading="lazy" onerror="this.parentNode.remove()" /></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.4rem">
+      <div class="card reveal">
+        <h3 style="font-size:1.2rem">Key features</h3>
+        <ul class="checks">
+          <li><i class="fas fa-check"></i> Login security and approval flow</li>
+          <li><i class="fas fa-check"></i> Real-time inventory monitoring</li>
+          <li><i class="fas fa-check"></i> Dashboard overview and analytics</li>
+          <li><i class="fas fa-check"></i> Built-in mobile and external barcode scanner</li>
+          <li><i class="fas fa-check"></i> Expiry and re-order alerts</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="transition-delay:.08s">
+        <h3 style="font-size:1.2rem">More</h3>
+        <ul class="checks">
+          <li><i class="fas fa-check"></i> Monthly expenses tracking</li>
+          <li><i class="fas fa-check"></i> Downloadable reports and data exports</li>
+          <li><i class="fas fa-check"></i> Auto-sync product discounts</li>
+          <li><i class="fas fa-check"></i> Barcode printing</li>
+          <li><i class="fas fa-check"></i> GCash &amp; Maya payment support</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 class="display" style="font-size:1.4rem;margin-bottom:.7rem">Screens</h4>
+    <div class="shot-strip reveal" style="margin-bottom:1.4rem">
+      <figure><img src="screenshots/login.png" alt="Login screen" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Login</figcaption></figure>
+      <figure><img src="screenshots/dash.png" alt="Dashboard" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Dashboard</figcaption></figure>
+      <figure><img src="screenshots/pos.png" alt="Point of sale" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Point of sale</figcaption></figure>
+      <figure><img src="screenshots/barcode.png" alt="Barcode" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Barcode</figcaption></figure>
+      <figure><img src="screenshots/alerts.png" alt="Stock alerts" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Stock alerts</figcaption></figure>
+      <figure><img src="screenshots/expenses.png" alt="Expenses" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Expenses</figcaption></figure>
+    </div>
+
+    <h4 class="display" style="font-size:1.4rem;margin-bottom:.7rem">Live demo</h4>
+    <div class="demo reveal">
+      <div class="demo-bar"><i class="d" style="background:#ff5f57"></i><i class="d" style="background:#febc2e"></i><i class="d" style="background:#28c840"></i><span style="margin-left:.5rem">kurttzy918.github.io/My-Sari-Sari-Store-Application</span></div>
+      <div class="scale-frame" data-w="1280" data-h="800"><iframe src="https://kurttzy918.github.io/My-Sari-Sari-Store-Application/" title="POS live demo" loading="lazy" allow="fullscreen; camera; clipboard-write"></iframe></div>
+    </div>
+    <div class="hero-ctas" style="margin-top:.8rem">
+      <a class="btn btn-line" href="https://kurttzy918.github.io/My-Sari-Sari-Store-Application/" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Open full demo</a>
+      <a class="btn btn-solid" href="https://wa.me/966569226173?text=Hi%20Courteny%2C%20I%27m%20interested%20in%20a%20mobile%20POS%20application" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Enquire about a POS</a>
+    </div>
+    <p class="muted-note" style="margin-top:.6rem">Demo flow: sign up, wait for super-admin approval, sign in, accept the terms, then use the app with sample data.</p>
+
+    <div style="margin-top:2rem">
+      <h4 class="display" style="font-size:1.4rem;margin-bottom:.7rem">Client feedback</h4>
+      <div class="comment-wrap">
+        <form class="card svc-form reveal" data-svc="pos">
+          <h4 style="font-family:var(--display);font-size:1.3rem;text-transform:uppercase;margin-bottom:.4rem">Share your thoughts</h4>
+          <p class="muted-note" style="margin-bottom:.8rem;display:block">Your name and message are visible to everyone.</p>
+          <div class="field"><label>Your name</label><input class="sc-name" type="text" placeholder="Enter your name" required maxlength="80" /></div>
+          <div class="field"><label>Message</label><textarea class="sc-msg" placeholder="Write your comment here..." required maxlength="1000"></textarea></div>
+          <button type="submit" class="btn btn-solid" style="width:100%"><i class="fas fa-paper-plane"></i> Post comment</button>
+          <div class="msg sc-status"></div>
+        </form>
+        <div class="card reveal" style="transition-delay:.08s">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;flex-wrap:wrap;gap:.4rem">
+            <h4 style="font-family:var(--display);font-size:1.3rem;text-transform:uppercase">Recent comments</h4>
+            <span class="muted-note">POS app</span>
+          </div>
+          <div class="comment-list" data-svc-list="pos"><p class="muted-note">Loading comments...</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYEE LOGIN APP -->
+<section class="app" id="login" style="border-top:1px solid rgba(255,255,255,.06)">
+  <div class="wrap">
+    <div class="app-head reveal">
+      <div>
+        <span class="eyebrow"><i class="fas fa-user-lock"></i> Project 03 · Web app</span>
+        <h3 class="display" style="margin-top:.8rem">Employee <span>login</span> &amp; attendance</h3>
+        <p class="lede" style="margin-top:.6rem">Staff accounts, roles, approvals and daily time records in one place, so admins can see who has access and who is on duty.</p>
+        <span class="stat-pill" style="margin-top:.8rem"><i class="fas fa-shield-halved"></i> Role-based access · Audit logs</span>
+      </div>
+      <div class="shot-frame"><img src="ai4.png" alt="Employee login and attendance system" loading="lazy" onerror="this.parentNode.remove()" /></div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:1.4rem">
+      <div class="card reveal">
+        <h3 style="font-size:1.2rem">Key features</h3>
+        <ul class="checks">
+          <li><i class="fas fa-check"></i> Secure employee login and authentication</li>
+          <li><i class="fas fa-check"></i> Role-based access (admin, staff, viewer)</li>
+          <li><i class="fas fa-check"></i> Attendance and hours logged</li>
+          <li><i class="fas fa-check"></i> Account approval and verification</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="transition-delay:.08s">
+        <h3 style="font-size:1.2rem">More</h3>
+        <ul class="checks">
+          <li><i class="fas fa-check"></i> Employee profile and record management</li>
+          <li><i class="fas fa-check"></i> Password reset and recovery flow</li>
+          <li><i class="fas fa-check"></i> Activity and audit logging</li>
+          <li><i class="fas fa-check"></i> Responsive layout for phones and desktops</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 class="display" style="font-size:1.4rem;margin-bottom:.7rem">Screens</h4>
+    <div class="shot-strip reveal" style="margin-bottom:1.4rem">
+      <figure><img src="screenshots/employee2.png" alt="Login screen" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Secure login</figcaption></figure>
+      <figure><img src="screenshots/employee1.png" alt="Admin dashboard" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Admin dashboard</figcaption></figure>
+      <figure><img src="screenshots/employee3.png" alt="Employee records" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Employee records</figcaption></figure>
+      <figure><img src="screenshots/employee5.png" alt="Mobile layout" loading="lazy" onerror="this.parentNode.remove()" /><figcaption>Mobile layout</figcaption></figure>
+    </div>
+
+    <h4 class="display" style="font-size:1.4rem;margin-bottom:.7rem">Live demo</h4>
+    <div class="demo reveal">
+      <div class="demo-bar"><i class="d" style="background:#ff5f57"></i><i class="d" style="background:#febc2e"></i><i class="d" style="background:#28c840"></i><span style="margin-left:.5rem">kurt-face-flow.base44.app</span></div>
+      <div class="scale-frame" data-w="1280" data-h="800"><iframe src="https://kurt-face-flow.base44.app" title="Employee login system live demo" loading="lazy" allow="fullscreen; clipboard-write"></iframe></div>
+    </div>
+    <div class="hero-ctas" style="margin-top:.8rem">
+      <a class="btn btn-line" href="https://kurt-face-flow.base44.app" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Open full demo</a>
+      <a class="btn btn-solid" href="https://wa.me/966569226173?text=Hi%20Courteny%2C%20I%27d%20like%20an%20employee%20login%20and%20attendance%20system" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Enquire about this system</a>
+    </div>
+    <p class="muted-note" style="margin-top:.6rem">Demo flow: sign up, admin approves, log in, then open your dashboard.</p>
+  </div>
+</section>
+
+<!-- INQUIRY / REQUEST A WEBSITE -->
+<section class="app" id="inquire" style="border-top:1px solid rgba(255,255,255,.06)">
+  <div class="wrap">
+    <div class="inq-wrap">
+      <div class="reveal">
+        <span class="eyebrow"><i class="fas fa-pen-ruler"></i> Start a project</span>
+        <h3 class="display" style="margin-top:.8rem">Want a website <span>like this?</span></h3>
+        <p class="lede" style="margin-top:.6rem">Tell me what you need: a clothing store, a POS, a staff login system or a business site. I'll plan the pages and features with you before building.</p>
+        <ol class="inq-steps">
+          <li><b>1</b><span><strong>Goal:</strong> what you sell or what the system should manage.</span></li>
+          <li><b>2</b><span><strong>Pages &amp; features:</strong> product pages, cart, admin, logins, reports.</span></li>
+          <li><b>3</b><span><strong>Design:</strong> style, colours and layout, inspired by your brand or Figma-style references.</span></li>
+          <li><b>4</b><span><strong>Launch:</strong> hosted online with a live link you can share.</span></li>
+        </ol>
+        <div class="hero-ctas" style="margin-top:1rem">
+          <a class="btn btn-solid" href="https://wa.me/966569226173" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+          <a class="btn btn-ghost" href="mailto:madronerokurt04@gmail.com?subject=Website%20inquiry"><i class="fas fa-envelope"></i> Email me</a>
+        </div>
+      </div>
+
+      <form class="card inq-form reveal" id="inqForm" style="transition-delay:.08s">
+        <div class="form-row">
+          <div class="field"><label for="iq-name">Name</label><input id="iq-name" type="text" placeholder="Your name" required /></div>
+          <div class="field"><label for="iq-contact">WhatsApp or email</label><input id="iq-contact" type="text" placeholder="+966… or you@email.com" required /></div>
+        </div>
+        <div class="field"><label for="iq-type">Project type</label>
+          <select id="iq-type" required>
+            <option value="Clothing / fashion online store">Clothing / fashion online store</option>
+            <option value="Mobile POS system">Mobile POS system</option>
+            <option value="Employee login & attendance">Employee login &amp; attendance</option>
+            <option value="Business or landing website">Business or landing website</option>
+            <option value="Other web app">Other web app</option>
+          </select>
+        </div>
+        <label style="font-size:.85rem;font-weight:600">Features you need</label>
+        <div class="chips">
+          <label><input type="checkbox" name="feat" value="Product catalog" /> Product catalog</label>
+          <label><input type="checkbox" name="feat" value="Cart & checkout" /> Cart &amp; checkout</label>
+          <label><input type="checkbox" name="feat" value="Admin dashboard" /> Admin dashboard</label>
+          <label><input type="checkbox" name="feat" value="Staff logins" /> Staff logins</label>
+          <label><input type="checkbox" name="feat" value="GCash / Maya" /> GCash / Maya</label>
+          <label><input type="checkbox" name="feat" value="Reports & exports" /> Reports &amp; exports</label>
+          <label><input type="checkbox" name="feat" value="Mobile-first" /> Mobile-first</label>
+        </div>
+        <div class="field"><label for="iq-budget">Budget range (optional)</label>
+          <select id="iq-budget">
+            <option value="Not sure yet">Not sure yet</option>
+            <option value="Under ₱10,000">Under ₱10,000</option>
+            <option value="₱10,000 – ₱30,000">₱10,000 – ₱30,000</option>
+            <option value="Over ₱30,000">Over ₱30,000</option>
+          </select>
+        </div>
+        <div class="field"><label for="iq-msg">Tell me more</label><textarea id="iq-msg" placeholder="Your brand, the products or staff involved, and your deadline..."></textarea></div>
+        <button type="submit" class="btn btn-solid" style="width:100%"><i class="fab fa-whatsapp"></i> Send inquiry on WhatsApp</button>
+        <p class="inq-note">Opens WhatsApp with your details filled in. Nothing is stored on this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><img src="nav.png" alt="CM logo" />CM<span class="m">.</span></div>
+        <p style="margin-top:.8rem;max-width:340px">Excel tutorials, web apps and remote Microsoft 365 setup for businesses that want things organized.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="excel.html">Excel tutorials &amp; templates</a>
+        <a href="webapps.html">Web apps</a>
+        <a href="windows-install.html">Windows remote install</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://wa.me/966569226173" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:madronerokurt04@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/courteny-madronero-16556b363/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@KurtCreates1994" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> Courteny Madronero</span><span>Available for remote work</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/966569226173" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+/* Nav and theme fallbacks; stopImmediatePropagation keeps each toggle firing once */
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.querySelector('.nav-mobile');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }, true);
+  }
+  var theme = document.querySelector('.theme-toggle');
+  if (theme) {
+    theme.addEventListener('click', function (e) {
+      e.stopImmediatePropagation();
+      var root = document.documentElement;
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (err) {}
+    }, true);
+  }
+
+  /* Scale each embedded site to fit its box at a true 1280px desktop width */
+  function fitFrames() {
+    document.querySelectorAll('.scale-frame').forEach(function (box) {
+      var w = parseFloat(box.getAttribute('data-w')) || 1280;
+      var h = parseFloat(box.getAttribute('data-h')) || 800;
+      var s = box.clientWidth / w;
+      var frame = box.querySelector('iframe');
+      frame.style.transform = 'scale(' + s + ')';
+      box.style.height = (h * s) + 'px';
+    });
+  }
+  fitFrames();
+  window.addEventListener('resize', fitFrames);
+
+  /* Inquiry form: build a WhatsApp message with the details filled in */
+  var form = document.getElementById('inqForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var feats = Array.prototype.map.call(form.querySelectorAll('input[name="feat"]:checked'), function (c) { return c.value; });
+      var text = 'Website inquiry\n' +
+        'Name: ' + document.getElementById('iq-name').value + '\n' +
+        'Contact: ' + document.getElementById('iq-contact').value + '\n' +
+        'Project: ' + document.getElementById('iq-type').value + '\n' +
+        'Features: ' + (feats.length ? feats.join(', ') : 'Not specified') + '\n' +
+        'Budget: ' + document.getElementById('iq-budget').value + '\n' +
+        'Details: ' + (document.getElementById('iq-msg').value || '-');
+      window.open('https://wa.me/966569226173?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  }
+})();
+</script>
+<script src="site.js"></script>
+<script type="module" src="skills.js"></script>
+</body>
+</html>

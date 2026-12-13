@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Excel tutorials, short clips and free templates by Courteny Madronero: formulas, dashboards, Power Query and VBA." />
+  <meta name="author" content="Courteny Madronero" />
+  <meta name="theme-color" content="#080808" />
+  <title>Excel Tutorials & Templates | Courteny Madronero</title>
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="progress"></div>
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="nav.png" alt="CM logo" />CM<span class="m">.</span></a>
+    <ul class="nav-links"><li><a href="excel.html" class="active">Excel</a></li><li><a href="webapps.html">Web Apps</a></li><li><a href="windows-install.html">Windows Install</a></li><li><a href="index.html">Home</a></li></ul>
+    <div class="nav-right">
+      <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode"><i class="fas fa-sun"></i></button>
+      <a href="index.html#contact" class="btn btn-solid nav-desktop-cta"><i class="fas fa-envelope"></i> Hire me</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="nav-mobile"><a href="excel.html">Excel</a><a href="webapps.html">Web Apps</a><a href="windows-install.html">Windows Install</a><a href="index.html">Home</a><a href="index.html#contact">Hire me</a></div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow"><i class="fas fa-file-excel"></i> Excel &amp; Automation</span>
+    <h1 class="display">Excel <span>tutorials.</span></h1>
+    <p class="lede">Step-by-step walkthroughs, short clips and free templates you can download and use today.</p>
+    <div class="jump">
+      <a href="#videos" class="btn btn-ghost"><i class="fas fa-circle-play"></i> Videos</a>
+      <a href="#clips" class="btn btn-ghost"><i class="fas fa-film"></i> Clips</a>
+      <a href="#templates" class="btn btn-ghost"><i class="fas fa-download"></i> Templates</a>
+    </div>
+  </div>
+</header>
+
+<main><section class="section" style="padding-top:2.5rem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="sec-num"><b>01</b> / Excel &amp; Automation</span>
+      <h2 class="display h2">Tutorials <span class="hl">&amp; templates.</span></h2>
+      <p class="lede">Step-by-step walkthroughs of the formulas, lookups, dashboards and automation I use daily, built around practical tasks like inventory, sales summaries and messy data clean-up.</p>
+    </div>
+
+    <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:3rem">
+      <div class="card reveal"><i class="fas fa-table ico"></i><h3 style="font-size:1.2rem">Formulas</h3><p>XLOOKUP, SUMIFS, lookups and pivot tables.</p></div>
+      <div class="card reveal" style="transition-delay:.05s"><i class="fas fa-filter ico"></i><h3 style="font-size:1.2rem">Data clean-up</h3><p>Validation rules and Power Query transforms.</p></div>
+      <div class="card reveal" style="transition-delay:.1s"><i class="fas fa-chart-column ico"></i><h3 style="font-size:1.2rem">Dashboards</h3><p>Summary sheets with charts managers can read fast.</p></div>
+      <div class="card reveal" style="transition-delay:.15s"><i class="fas fa-gears ico"></i><h3 style="font-size:1.2rem">VBA automation</h3><p>Macros that repeat routine steps for you.</p></div>
+    </div>
+
+    <h3 id="videos" class="display" style="font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1.2rem">Latest videos</h3>
+    <div class="yt-grid reveal" id="latestVideos"><p class="feed-msg">Loading latest videos...</p></div>
+
+    <h3 id="reels" class="display" style="font-size:clamp(1.8rem,3vw,2.6rem);margin:3.5rem 0 1.2rem">Reels</h3>
+    <div class="reel-grid reveal" id="latestReels"><p class="feed-msg">Loading reels...</p></div>
+    <div style="margin-top:1.4rem;display:flex;gap:.7rem;flex-wrap:wrap">
+      <a class="btn btn-solid" href="https://www.youtube.com/@KurtCreates1994" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> All tutorials on YouTube</a>
+    </div>
+
+    <h3 id="clips" class="display" style="font-size:clamp(1.8rem,3vw,2.6rem);margin:3.5rem 0 1.2rem">Short clips</h3>
+    <div class="grid-3">
+      <div class="card reveal" style="padding:1rem"><div class="clip"><video controls preload="metadata" playsinline src="sc1.mp4"></video></div><h3 style="font-size:1.15rem;margin:.9rem .4rem .2rem">Dynamic Search</h3><p style="padding:0 .4rem .4rem">Multiple columns searched by keyword using the FILTER function.</p></div>
+      <div class="card reveal" style="padding:1rem;transition-delay:.06s"><div class="clip"><video controls preload="metadata" playsinline src="clips/clip-2.mp4"></video></div><h3 style="font-size:1.15rem;margin:.9rem .4rem .2rem">Automated Inventory Tracker</h3><p style="padding:0 .4rem .4rem">Stock tracking that updates its own numbers.</p></div>
+    </div>
+
+    <h3 id="templates" class="display" style="font-size:clamp(1.8rem,3vw,2.6rem);margin:3.5rem 0 1.2rem">Free Excel templates</h3>
+    <div class="grid-3">
+      <article class="card tpl reveal">
+        <div class="prev"><img src="templates/dynamic-search.png" alt="Dynamic search template preview" loading="lazy" onerror="this.parentNode.remove()" /></div>
+        <h3>Dynamic Search</h3>
+        <p>Find any record instantly by typing a name, ID or category into one search box.</p>
+        <div class="tags"><span>.xlsx</span><span>Search</span><span>Filter</span></div>
+        <div class="actions"><a class="btn btn-solid" href="Dynamic Search.xlsx" download><i class="fas fa-download"></i> Download</a><span class="count"><b class="dl-count" data-file="inventory-system">0</b> downloads</span></div>
+      </article>
+      <article class="card tpl reveal" style="transition-delay:.06s">
+        <div class="prev"><img src="templates/inventory-management.png" alt="Inventory management template preview" loading="lazy" onerror="this.parentNode.remove()" /></div>
+        <h3>Automated Inventory Management</h3>
+        <p>Real-time stock tracking with automatic updates and summary reports.</p>
+        <div class="tags"><span>Tracking</span><span>Reporting</span><span>Pivots</span></div>
+        <div class="actions"><a class="btn btn-solid" href="InventoryManagementApplication.xlsm" download><i class="fas fa-download"></i> Download</a><span class="count"><b class="dl-count" data-file="inventory-dashboard">0</b> downloads</span></div>
+      </article>
+      <article class="card tpl reveal" style="transition-delay:.12s">
+        <div class="prev"><img src="templates/basic-formulas.png" alt="Basic formulas template preview" loading="lazy" onerror="this.parentNode.remove()" /></div>
+        <h3>Basic Formulas</h3>
+        <p>Practise everyday Excel formulas step by step, then apply them to your own data.</p>
+        <div class="tags"><span>Formulas</span><span>.xlsx</span></div>
+        <div class="actions"><a class="btn btn-solid" href="Basic Formulas.xlsx" download><i class="fas fa-download"></i> Download</a><span class="count"><b class="dl-count" data-file="data-entry-template">0</b> downloads</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><img src="nav.png" alt="CM logo" />CM<span class="m">.</span></div>
+        <p style="margin-top:.8rem;max-width:340px">Excel tutorials, web apps and remote Microsoft 365 setup for businesses that want things organized.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="excel.html">Excel tutorials &amp; templates</a>
+        <a href="webapps.html">Web apps</a>
+        <a href="windows-install.html">Windows remote install</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="https://wa.me/966569226173" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:madronerokurt04@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/courteny-madronero-16556b363/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@KurtCreates1994" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> Courteny Madronero</span><span>Available for remote work</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/966569226173" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<button class="to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script src="site.js"></script>
+<script type="module" src="skills.js"></script>
+</body>
+</html>
