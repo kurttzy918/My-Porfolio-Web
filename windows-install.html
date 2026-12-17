@@ -13,7 +13,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
-  </head>
+    <link rel="stylesheet" href="enhance.css" />
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("ca-visible")})},5000)</script>
+</head>
 <body>
 <div class="progress"></div>
 
@@ -153,5 +155,6 @@
 <button class="to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
 
 <script src="site.js"></script>
+<script src="enhance.js" defer></script>
 </body>
 </html>

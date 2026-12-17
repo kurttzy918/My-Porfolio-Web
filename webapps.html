@@ -73,7 +73,19 @@
       .clo-grid{grid-template-columns:1fr}
       .inq-form .form-row{grid-template-columns:1fr}
     }
+
+    /* Remove borders, outlines and shadows around each photo */
+    .shot-frame,
+    .shot-frame img,
+    .shot-strip figure,
+    .shot-strip img,
+    .shot-frame::before,
+    .shot-frame::after,
+    .shot-strip figure::before,
+    .shot-strip figure::after{border:none!important;outline:none!important;box-shadow:none!important}
   </style>
+  <link rel="stylesheet" href="enhance.css" />
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("ca-visible")})},5000)</script>
 </head>
 <body class="wa-page">
 <div class="progress"></div>
@@ -423,5 +435,6 @@
 </script>
 <script src="site.js"></script>
 <script type="module" src="skills.js"></script>
+<script src="enhance.js" defer></script>
 </body>
 </html>

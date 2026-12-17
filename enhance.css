@@ -1,0 +1,60 @@
+/* ===== Background photo and animations (shared by all pages) ===== */
+
+/* Background photo, balanced by an overlay so all content stays readable */
+html.js body{position:relative;isolation:isolate}
+html.js body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:url("bg.png") center top/contain no-repeat;
+  opacity:.75;filter:grayscale(.3) contrast(1.05);
+}
+html.js body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 600px at 90% -10%,rgba(255,106,26,.16),transparent 65%),radial-gradient(700px 500px at -5% 40%,rgba(255,155,69,.06),transparent 65%),linear-gradient(180deg,rgba(8,8,8,.3) 0%,rgba(8,8,8,.5) 55%,rgba(8,8,8,.72) 100%);
+}
+html.js[data-theme="light"] body::before{opacity:.5}
+html.js[data-theme="light"] body::after{
+  background:radial-gradient(900px 600px at 90% -10%,rgba(255,106,26,.16),transparent 65%),radial-gradient(700px 500px at -5% 40%,rgba(255,155,69,.06),transparent 65%),linear-gradient(180deg,rgba(245,243,239,.6) 0%,rgba(245,243,239,.75) 55%,rgba(245,243,239,.88) 100%);
+}
+
+/* Keyframes */
+@keyframes ca-up{from{opacity:0;transform:translate3d(0,26px,0)}to{opacity:1;transform:none}}
+@keyframes ca-down{from{opacity:0;transform:translate3d(0,-16px,0)}to{opacity:1;transform:none}}
+@keyframes ca-zoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ca-fade{from{opacity:0}to{opacity:1}}
+
+/* Page load animations (backwards fill keeps hover transforms working afterwards) */
+html.js .nav{animation:ca-down .7s cubic-bezier(.2,.7,.2,1) backwards}
+html.js .page-hero .wrap > *,
+html.js .hg-top,
+html.js .hg-left > *,
+html.js .hg-right > *{animation:ca-up .9s cubic-bezier(.2,.7,.2,1) backwards}
+html.js .page-hero .wrap > :nth-child(2),
+html.js .hg-left > :nth-child(2),
+html.js .hg-right > :nth-child(2){animation-delay:.1s}
+html.js .page-hero .wrap > :nth-child(3),
+html.js .hg-left > :nth-child(3),
+html.js .hg-right > :nth-child(3){animation-delay:.2s}
+html.js .page-hero .wrap > :nth-child(4),
+html.js .hg-left > :nth-child(4),
+html.js .hg-right > :nth-child(4){animation-delay:.3s}
+html.js .page-hero .wrap > :nth-child(5),
+html.js .hg-left > :nth-child(5),
+html.js .hg-right > :nth-child(5){animation-delay:.4s}
+html.js .page-hero .wrap > :nth-child(6),
+html.js .hg-left > :nth-child(6),
+html.js .hg-right > :nth-child(6){animation-delay:.5s}
+html.js .hg-photo img{animation:ca-zoom 1.8s cubic-bezier(.2,.7,.2,1) backwards}
+html.js .hg-title{animation:ca-fade 1.4s ease backwards}
+
+/* Scroll reveal: uses the individual translate property so hover transforms still work */
+html.js .reveal{
+  opacity:0;translate:0 36px;filter:blur(6px);
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;
+}
+html.js .reveal.ca-visible{opacity:1;translate:0 0;filter:none}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .nav,html.js .page-hero .wrap > *,html.js .hg-top,html.js .hg-left > *,
+  html.js .hg-right > *,html.js .hg-photo img,html.js .hg-title{animation:none!important}
+  html.js .reveal{opacity:1;translate:none;filter:none;transition:none}
+}

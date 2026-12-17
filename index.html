@@ -54,6 +54,9 @@
     @media (max-width:900px){.app-grid,.vid-grid{grid-template-columns:1fr 1fr}}
     @media (max-width:560px){.app-grid,.vid-grid{grid-template-columns:1fr}}
   </style>
+  <link rel="stylesheet" href="enhance.css" />
+  <script>document.documentElement.classList.add("js");setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(n){n.classList.add("ca-visible")})},5000)</script>
+  <style>.tools-track{animation-duration:90s}</style>
 </head>
 <body>
 <div class="progress"></div>
@@ -544,5 +547,6 @@ if (firebaseConfig.projectId) {
   }
 }
 </script>
+<script src="enhance.js" defer></script>
 </body>
 </html>
